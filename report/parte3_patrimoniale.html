@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Patrimoniale - AZIENDA TIPO SPA | SCAN V9</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+</head>
+<body>
+
+<!-- Sidebar -->
+    <aside class="sidebar no-print">
+        <div class="sidebar-header"> <img src="../assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;"> <h5>AZIENDA TIPO SPA</h5> </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <li class="nav-item"> <a class="nav-link" href="../dashboard_v2.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard </a> </li>
+            <li class="nav-title">Analisi Dettagliata</li>
+            <li class="nav-item"> <a class="nav-link" href="parte1_sintesi.html"> <i class="fas fa-file-alt fa-fw"></i> Sintesi e Profilo </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte2_economico.html"> <i class="fas fa-balance-scale fa-fw"></i> Analisi Economica </a> </li>
+            <li class="nav-item"> <a class="nav-link active" href="parte3_patrimoniale.html"> <i class="fas fa-landmark fa-fw"></i> Analisi Patrimoniale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte4_bancabilita.html"> <i class="fas fa-university fa-fw"></i> Bancabilità </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte5_circolante-flussi.html"> <i class="fas fa-sync-alt fa-fw"></i> Circolante e Flussi </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte6_rischi-raccomandazioni.html"> <i class="fas fa-exclamation-triangle fa-fw"></i> Rischi e Azioni </a> </li>
+            <li class="nav-title">Approfondimenti</li>
+            <li class="nav-item"> <a class="nav-link" href="irp_dettaglio.html"> <i class="fas fa-shield-alt fa-fw"></i> Dettaglio IRP </a> </li>
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Report Dettagliato: Analisi Patrimoniale</h5>
+                <p class="mb-0">AZIENDA TIPO SPA | <span class="report-date">31 Dicembre 2024</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <span id="irp-header-badge" class="badge me-3"></span>
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> AZIENDA TIPO SPA </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">AZIENDA TIPO SPA</span></h1>
+            <p class="text-center mb-0">Report Dettagliato: Analisi Patrimoniale | <span class="report-date">31 Dicembre 2024</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <h2 class="section-title" id="patrimonial-analysis"><i class="fas fa-landmark me-2"></i>ANALISI PATRIMONIALE</h2>
+
+         <div class="card mb-4 report-section">
+            <div class="card-header"><h5 class="mb-0">1. Stato Patrimoniale Riclassificato (triennio)</h5></div>
+            <div class="card-body">
+                <p>L'analisi dello Stato Patrimoniale riclassificato secondo il criterio fonti-impieghi evidenzia la seguente situazione per il triennio 2022-2024 di AZIENDA TIPO SPA.</p>
+
+                 <!-- Grafici Composizione Attivo e Passivo -->
+                 <div class="row mt-4">
+                     <div class="col-lg-6 mb-3 mb-lg-0">
+                         <h6 class="text-center small">Grafico 3.1: Composizione Impieghi 2024 (%)</h6>
+                         <div class="chart-container" style="height: 300px;">
+                             <canvas id="assetsChart"></canvas>
+                         </div>
+                     </div>
+                     <div class="col-lg-6">
+                          <h6 class="text-center small">Grafico 3.2: Composizione Fonti 2024 (%)</h6>
+                          <div class="chart-container" style="height: 300px;">
+                              <canvas id="liabilitiesChart"></canvas>
+                          </div>
+                     </div>
+                 </div>
+
+                 <h6 class="mt-4">Tabella 3.1: Stato Patrimoniale Riclassificato 2022-2024 (valori in €)</h6>
+                 <div class="table-responsive">
+                     <table class="table table-sm table-striped table-hover">
+                         <thead class="table-light">
+                             <tr><th>IMPIEGHI</th><th class="text-end">12/2022</th><th class="text-end">%</th><th class="text-end">12/2023</th><th class="text-end">%</th><th class="text-end">12/2024</th><th class="text-end">%</th><th class="text-end">Δ 2023-24</th></tr>
+                         </thead>
+                         <tbody>
+                             <tr><td>Liquidità</td><td class="text-end">317.631</td><td class="text-end">4,9%</td><td class="text-end">462.144</td><td class="text-end">6,3%</td><td class="text-end">407.313</td><td class="text-end">5,4%</td><td class="text-end text-danger">-11,9%</td></tr>
+                             <tr><td>Crediti Clienti</td><td class="text-end">2.780.285</td><td class="text-end">42,7%</td><td class="text-end">2.708.512</td><td class="text-end">36,7%</td><td class="text-end">2.996.826</td><td class="text-end">40,0%</td><td class="text-end text-success">+10,6%</td></tr>
+                             <tr><td>Rimanenze</td><td class="text-end">1.319.064</td><td class="text-end">20,2%</td><td class="text-end">1.350.000</td><td class="text-end">18,3%</td><td class="text-end">1.464.160</td><td class="text-end">19,6%</td><td class="text-end text-success">+8,5%</td></tr>
+                             <tr><td>Altri Crediti</td><td class="text-end">789.177</td><td class="text-end">12,1%</td><td class="text-end">616.635</td><td class="text-end">8,4%</td><td class="text-end">742.984</td><td class="text-end">9,9%</td><td class="text-end text-success">+20,5%</td></tr>
+                             <tr><td><strong>Totale Attivo Circolante</strong></td><td class="text-end"><strong>5.206.157</strong></td><td class="text-end"><strong>79,9%</strong></td><td class="text-end"><strong>5.137.291</strong></td><td class="text-end"><strong>69,6%</strong></td><td class="text-end"><strong>5.611.283</strong></td><td class="text-end"><strong>74,9%</strong></td><td class="text-end text-success"><strong>+9,2%</strong></td></tr>
+                             <tr><td>Immobilizzazioni Nette</td><td class="text-end">1.309.225</td><td class="text-end">20,1%</td><td class="text-end">2.244.569</td><td class="text-end">30,4%</td><td class="text-end">1.874.612</td><td class="text-end">25,0%</td><td class="text-end text-danger">-16,5%</td></tr>
+                             <tr class="table-primary fw-bold"><td>TOTALE IMPIEGHI</td><td class="text-end">6.515.382</td><td class="text-end">100,0%</td><td class="text-end">7.381.860</td><td class="text-end">100,0%</td><td class="text-end">7.485.895</td><td class="text-end">100,0%</td><td class="text-end text-success">+1,4%</td></tr>
+                         </tbody>
+                         <thead class="table-light">
+                              <tr><th>FONTI</th><th class="text-end">12/2022</th><th class="text-end">%</th><th class="text-end">12/2023</th><th class="text-end">%</th><th class="text-end">12/2024</th><th class="text-end">%</th><th class="text-end">Δ 2023-24</th></tr>
+                         </thead>
+                         <tbody>
+                             <tr><td>Debiti Fornitori</td><td class="text-end">2.233.565</td><td class="text-end">34,3%</td><td class="text-end">2.237.408</td><td class="text-end">30,3%</td><td class="text-end">2.427.998</td><td class="text-end">32,4%</td><td class="text-end text-success">+8,5%</td></tr>
+                             <tr><td>Altri Debiti</td><td class="text-end">1.159.481</td><td class="text-end">17,8%</td><td class="text-end">1.025.405</td><td class="text-end">13,9%</td><td class="text-end">946.418</td><td class="text-end">12,6%</td><td class="text-end text-danger">-7,7%</td></tr>
+                             <tr><td><strong>Passività Correnti</strong></td><td class="text-end"><strong>3.393.046</strong></td><td class="text-end"><strong>52,1%</strong></td><td class="text-end"><strong>3.262.813</strong></td><td class="text-end"><strong>44,2%</strong></td><td class="text-end"><strong>3.374.416</strong></td><td class="text-end"><strong>45,0%</strong></td><td class="text-end text-success"><strong>+3,4%</strong></td></tr>
+                             <tr><td>Fondi</td><td class="text-end">113.057</td><td class="text-end">1,7%</td><td class="text-end">130.702</td><td class="text-end">1,8%</td><td class="text-end">146.438</td><td class="text-end">2,0%</td><td class="text-end text-success">+12,0%</td></tr>
+                             <tr><td>Debiti Finanziari</td><td class="text-end">1.866.483</td><td class="text-end">28,6%</td><td class="text-end">2.427.473</td><td class="text-end">32,9%</td><td class="text-end">2.081.631</td><td class="text-end">27,8%</td><td class="text-end text-danger">-14,2%</td></tr>
+                             <tr><td>di cui a M/L termine</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">1.201.936</td><td class="text-end">16,0%</td><td class="text-end">N/A</td></tr>
+                             <tr><td>di cui a Breve termine</td><td class="text-end">1.866.483</td><td class="text-end">28,6%</td><td class="text-end">2.427.473</td><td class="text-end">32,9%</td><td class="text-end">879.695</td><td class="text-end">11,8%</td><td class="text-end text-danger">-63,8%</td></tr>
+                             <tr><td>Patrimonio Netto</td><td class="text-end">1.142.796</td><td class="text-end">17,5%</td><td class="text-end">1.560.872</td><td class="text-end">21,1%</td><td class="text-end">1.883.410</td><td class="text-end">25,2%</td><td class="text-end text-success">+20,7%</td></tr>
+                             <tr class="table-primary fw-bold"><td>TOTALE FONTI</td><td class="text-end">6.515.382</td><td class="text-end">100,0%</td><td class="text-end">7.381.860</td><td class="text-end">100,0%</td><td class="text-end">7.485.895</td><td class="text-end">100,0%</td><td class="text-end text-success">+1,4%</td></tr>
+                         </tbody>
+                     </table>
+                 </div>
+            </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+             <div class="card-header"><h5 class="mb-0">2. Struttura degli Investimenti</h5></div>
+             <div class="card-body">
+                <p>L'analisi della struttura degli investimenti evidenzia un'azienda con una significativa incidenza dell'attivo circolante (74,9% nel 2024), in aumento rispetto all'esercizio precedente (69,6% nel 2023) e più in linea con il dato del 2022 (79,9%). Questa configurazione è coerente con il modello di business dell'azienda, operante nel settore del commercio all'ingrosso di materiali da costruzione.</p>
+                 <div class="row">
+                    <div class="col-lg-7 mb-3 mb-lg-0">
+                         <h6 class="text-center small">Grafico 3.3: Evoluzione Struttura Impieghi (€)</h6>
+                         <div class="chart-container" style="height: 350px;">
+                             <canvas id="investmentsStructureChart"></canvas>
+                         </div>
+                    </div>
+                     <div class="col-lg-5">
+                         <h6 class="mt-1">Analisi Composizione Impieghi 2024:</h6>
+                          <ul class="small list-unstyled">
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-primary me-2"><i class="fas fa-building"></i></span><strong>Attivo Fisso (€1.874.612):</strong> 25,0% del Tot. Impieghi. Riduzione -16,5% rispetto al 2023.</li>
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-info me-2"><i class="fas fa-laptop"></i></span><strong>Imm. Immateriali (€52.610):</strong> 2,8% dell'Attivo Fisso, principalmente avviamento, licenze e marchi.</li>
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-warning me-2"><i class="fas fa-tools"></i></span><strong>Imm. Materiali (€1.805.868):</strong> 96,3% dell'Attivo Fisso, terreni, fabbricati e attrezzature.</li>
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-secondary me-2"><i class="fas fa-sync-alt"></i></span><strong>Attivo Circolante (€5.611.283):</strong> 74,9% del Tot. Impieghi. Incremento +9,2%. <span class="text-success">Crediti clienti elevati (€2.996.826) e Rimanenze significative (€1.464.160).</span></li>
+                          </ul>
+                     </div>
+                 </div>
+             </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+             <div class="card-header"><h5 class="mb-0">3. Struttura delle Fonti</h5></div>
+              <div class="card-body">
+                 <p>L'analisi della struttura delle fonti evidenzia un'evoluzione positiva del profilo patrimoniale dell'azienda, con un progressivo rafforzamento del patrimonio netto nel triennio analizzato. Il patrimonio netto rappresenta il 25,2% del totale delle fonti nel 2024, in significativo aumento rispetto agli esercizi precedenti.</p>
+                 <div class="row">
+                    <div class="col-lg-6 mb-3 mb-lg-0">
+                         <h6 class="text-center small">Grafico 3.4: Composizione Patrimonio Netto 2024 (%)</h6>
+                         <div class="chart-container" style="height: 300px;">
+                             <canvas id="equityCompositionChart"></canvas>
+                         </div>
+                         <h6 class="mt-3">Analisi Patrimonio Netto (€ 1.883.410, +20,7%):</h6>
+                          <ul class="small list-unstyled">
+                             <li><i class="fas fa-arrow-up text-success me-1"></i> Incremento dovuto a patrimonializzazione utili.</li>
+                             <li><i class="fas fa-check-circle text-success me-1"></i> Incidenza su Fonti: <strong>25,2%</strong> <span class="status-badge bg-success">Buono</span>.</li>
+                          </ul>
+                    </div>
+                     <div class="col-lg-6">
+                         <h6 class="text-center small">Grafico 3.5: Composizione Passività Correnti 2024 (%)</h6>
+                         <div class="chart-container" style="height: 300px;">
+                             <canvas id="currentLiabilitiesChart"></canvas>
+                         </div>
+                          <h6 class="mt-3">Analisi Passività Correnti (€3.374.416, +3,4%):</h6>
+                           <ul class="small list-unstyled">
+                              <li><i class="fas fa-building text-info me-1"></i> Debiti Fornitori: €2.427.998 (72,0% delle passività correnti).</li>
+                              <li><i class="fas fa-file-invoice text-warning me-1"></i> Altri Debiti: €946.418 (28,0%), inclusi debiti tributari e ratei.</li>
+                              <li><i class="fas fa-shield-alt text-success me-1"></i> Fondi: €146.438 (+12,0%).</li>
+                              <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> <strong>Debiti finanziari rimodulati</strong> <span class="status-badge bg-warning">Miglioramento</span>.</li>
+                           </ul>
+                     </div>
+                 </div>
+              </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+             <div class="card-header"><h5 class="mb-0">4. Posizione Finanziaria Netta (PFN)</h5></div>
+             <div class="card-body">
+                 <p>La Posizione Finanziaria Netta (PFN), calcolata come differenza tra i debiti finanziari e le disponibilità liquide, presenta la seguente evoluzione nel triennio.</p>
+                 <div class="row">
+                    <div class="col-lg-7 mb-3 mb-lg-0">
+                         <h6 class="mt-1">Tabella 4.1: Analisi PFN 2022-2024 (€)</h6>
+                         <div class="table-responsive">
+                             <table class="table table-sm table-striped table-hover">
+                                 <thead>
+                                     <tr><th>Componente</th><th class="text-end">12/2022</th><th class="text-end">12/2023</th><th class="text-end">12/2024</th><th class="text-end">Var% 23-24</th></tr>
+                                 </thead>
+                                 <tbody>
+                                     <tr><td>Debiti finanziari a breve</td><td class="text-end">1.866.483</td><td class="text-end">2.427.473</td><td class="text-end">879.695</td><td class="text-end text-success">-63,8%</td></tr>
+                                     <tr><td>Debiti finanziari a M/L termine</td><td class="text-end">0</td><td class="text-end">0</td><td class="text-end">1.201.936</td><td class="text-end">N/A</td></tr>
+                                     <tr class="table-secondary"><td>Totale Debiti Finanziari</td><td class="text-end">1.866.483</td><td class="text-end">2.427.473</td><td class="text-end">2.081.631</td><td class="text-end text-success">-14,2%</td></tr>
+                                     <tr><td>(-) Liquidità</td><td class="text-end">317.631</td><td class="text-end">462.144</td><td class="text-end">407.313</td><td class="text-end text-danger">-11,9%</td></tr>
+                                     <tr class="table-warning fw-bold"><td>Posizione Finanziaria Netta (PFN)</td><td class="text-end">1.548.852</td><td class="text-end">1.965.329</td><td class="text-end">1.674.318</td><td class="text-end text-success">-14,8%</td></tr>
+                                     <tr class="border-top"><td colspan="5"><em>Indicatori correlati:</em></td></tr>
+                                     <tr><td>EBITDA</td><td class="text-end">441.839</td><td class="text-end">414.025</td><td class="text-end">600.662</td><td class="text-end text-success">+45,1%</td></tr>
+                                     <tr><td>PFN/EBITDA (x)</td><td class="text-end">3,51</td><td class="text-end">4,75</td><td class="text-end">2,79</td><td class="text-end text-success">-41,3%</td></tr>
+                                     <tr><td>PFN/PN (x)</td><td class="text-end">1,36</td><td class="text-end">1,26</td><td class="text-end">0,89</td><td class="text-end text-success">-29,4%</td></tr>
+                                 </tbody>
+                             </table>
+                         </div>
+                    </div>
+                     <div class="col-lg-5">
+                         <h6 class="text-center small">Grafico 4.1: Evoluzione PFN e Liquidità (€)</h6>
+                          <div class="chart-container" style="height: 300px;">
+                             <canvas id="pfnTrendChart"></canvas>
+                         </div>
+                         <h6 class="mt-3">Analisi PFN (AZIENDA TIPO SPA):</h6>
+                         <ul class="small list-unstyled">
+                             <li><i class="fas fa-check-circle text-success me-1"></i> PFN in miglioramento: <strong>-14,8% rispetto al 2023</strong>.</li>
+                             <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> Riduzione liquidità (-11,9%) da monitorare.</li>
+                             <li><i class="fas fa-check-circle text-success me-1"></i> Rapporto PFN/EBITDA migliorato: da 4,75 a 2,79.</li>
+                              <li><i class="fas fa-check-circle text-success me-1"></i> PFN/PN sotto l'unità (0,89), equilibrio rafforzato.</li>
+                         </ul>
+                     </div>
+                 </div>
+             </div>
+         </div>
+
+         <div class="card mb-4 report-section">
+            <div class="card-header"><h5 class="mb-0">5. Indici di Solidità Patrimoniale</h5></div>
+             <div class="card-body">
+                 <p>L'analisi degli indici di solidità patrimoniale fornisce ulteriori elementi per valutare l'equilibrio della struttura finanziaria dell'azienda nel medio-lungo termine.</p>
+                  <h6 class="mt-4">Tabella 5.1: Principali Indici di Solidità 2022-2024 (AZIENDA TIPO SPA)</h6>
+                  <div class="table-responsive">
+                     <table class="table table-sm table-striped table-hover">
+                         <thead class="table-light"><tr><th>Indice</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Valutazione 2024</th></tr></thead>
+                         <tbody>
+                             <tr><td>Copertura Immobilizzazioni</td><td class="text-end">0,87</td><td class="text-end">0,69</td><td class="text-end">1,00</td><td><span class="status-badge bg-success">Buono</span></td></tr>
+                             <tr><td>Indice Autonomia Finanziaria</td><td class="text-end">17,5%</td><td class="text-end">21,1%</td><td class="text-end">25,2%</td><td><span class="status-badge bg-success">Buono</span></td></tr>
+                             <tr><td>Leva Finanziaria (D/E)</td><td class="text-end">1,63</td><td class="text-end">1,56</td><td class="text-end">1,11</td><td><span class="status-badge bg-warning">Accettabile</span></td></tr>
+                             <tr><td>Turnover (Ricavi/CIN)</td><td class="text-end">1,95</td><td class="text-end">1,85</td><td class="text-end">2,10</td><td><span class="status-badge bg-warning">Migliorabile</span></td></tr>
+                             <tr><td>Indice Struttura Secondario</td><td class="text-end">0,96</td><td class="text-end">0,75</td><td class="text-end">1,72</td><td><span class="status-badge bg-success">Ottimo</span></td></tr>
+                             <tr><td>PFN/EBITDA</td><td class="text-end">3,51</td><td class="text-end">4,75</td><td class="text-end">2,79</td><td><span class="status-badge bg-warning">Migliorabile</span></td></tr>
+                         </tbody>
+                     </table>
+                 </div>
+                 <div class="row mt-3 small">
+                     <div class="col-md-6"><i class="fas fa-check-circle text-success me-1"></i><strong>Copertura Immob. (1,00):</strong> Immobilizzazioni finanziate interamente da capitale proprio.</div>
+                     <div class="col-md-6"><i class="fas fa-check-circle text-success me-1"></i><strong>Autonomia Fin. (25,2%):</strong> Buona patrimonializzazione in crescita.</div>
+                     <div class="col-md-6"><i class="fas fa-exclamation-triangle text-warning me-1"></i><strong>Efficienza Investimenti:</strong> Turnover (2,10x) migliorabile, Leva finanziaria in riduzione.</div>
+                     <div class="col-md-6"><i class="fas fa-exclamation-triangle text-warning me-1"></i><strong>PFN/EBITDA (2,79x):</strong> In miglioramento ma ancora sopra soglia ottimale.</div>
+                 </div>
+             </div>
+        </div>
+
+        <div class="card summary-card mb-4 report-section">
+             <div class="card-body">
+                 <h5 class="card-title"><i class="fas fa-check-circle text-success me-2"></i>6. Conclusioni Analisi Patrimoniale (AZIENDA TIPO SPA)</h5>
+                 <p>L'analisi patrimoniale di AZIENDA TIPO SPA evidenzia una <strong>struttura in progressivo rafforzamento</strong>, caratterizzata da un equilibrio fonti-impieghi in miglioramento e da una crescente solidità patrimoniale.</p>
+                 <p>La società presenta un significativo rafforzamento patrimoniale, con un <strong>patrimonio netto in aumento del 20,7%</strong> che rappresenta il 25,2% del totale fonti e copre integralmente le immobilizzazioni (indice di copertura 1,00).</p>
+                 <p><strong>Punti di forza principali:</strong> Rimodulazione dell'indebitamento con incremento della componente a M/L termine, miglioramento di tutti gli indici di solidità patrimoniale, riduzione del rapporto PFN/EBITDA da 4,75 a 2,79 e <strong>IRP di 72,61/100</strong> (Rischio Moderato).</p>
+                 <p class="mb-0"><strong>Raccomandazioni:</strong> Ottimizzazione del capitale circolante per ridurre i tempi di incasso (145 giorni), implementazione di politiche di credito più stringenti e sistemi avanzati di inventory management, valutazione di strategie di copertura per stabilizzare gli oneri finanziari.</p>
+             </div>
+         </div>
+
+        </div> <!-- /dashboard-container -->
+
+        <!-- Footer Standard V2 -->
+        <footer class="footer no-print"> 
+            <div class="container-fluid px-4"> 
+                <div class="row align-items-center"> 
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0"> 
+                        SCAN360 © <span id="currentYearFooterReport"></span> 
+                    </div> 
+                    <div class="col-md-6 text-center text-md-end"> 
+                        Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a> 
+                        <img src="../assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2"> 
+                    </div> 
+                </div> 
+            </div> 
+        </footer>
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <script>
+        // Set current year
+        document.getElementById('currentYearSidebar').textContent = new Date().getFullYear();
+        document.getElementById('currentYearFooterReport').textContent = new Date().getFullYear();
+
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update IRP badge
+            const irpScoreValue = 72.61;
+            const irpHeaderBadge = document.getElementById('irp-header-badge');
+            if(irpHeaderBadge) {
+                let badgeClass = 'bg-warning text-dark';
+                if (irpScoreValue >= 80) badgeClass = 'bg-success';
+                else if (irpScoreValue < 60) badgeClass = 'bg-danger';
+                irpHeaderBadge.className = `badge ${badgeClass} me-3`;
+                irpHeaderBadge.textContent = `IRP: ${irpScoreValue.toFixed(1)}`;
+            }
+
+            // Define utility functions
+            window.logout = function() {
+                console.log("Logout action triggered");
+            };
+            
+            window.printDocument = function() {
+                window.print();
+            };
+
+            // Initialize charts immediately after DOM is ready
+            initializeCharts();
+        });
+
+        // Backup initialization for charts
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                if (typeof Chart !== 'undefined') {
+                    // Re-initialize only if charts haven't been created yet
+                    const existingCharts = document.querySelectorAll('canvas');
+                    let hasCharts = false;
+                    existingCharts.forEach(canvas => {
+                        if (Chart.getChart(canvas)) {
+                            hasCharts = true;
+                        }
+                    });
+                    if (!hasCharts) {
+                        initializeCharts();
+                    }
+                }
+            }, 1000);
+        });
+
+        function initializeCharts() {
+            // Check if Chart.js is available
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js non disponibile');
+                return;
+            }
+
+            console.log('Inizializzazione grafici...');
+            
+            // Grafico 3.1: Composizione Impieghi 2024
+            const assetsCtx = document.getElementById('assetsChart');
+            if (assetsCtx && !Chart.getChart(assetsCtx)) {
+                console.log('Creando grafico assetsChart...');
+                new Chart(assetsCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Liquidità', 'Crediti Clienti', 'Rimanenze', 'Altri Crediti', 'Immobilizzazioni'],
+                        datasets: [{
+                            data: [5.4, 40.0, 19.6, 9.9, 25.0],
+                            backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#fd7e14', '#6f42c1']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Grafico 3.2: Composizione Fonti 2024
+            const liabilitiesCtx = document.getElementById('liabilitiesChart');
+            if (liabilitiesCtx && !Chart.getChart(liabilitiesCtx)) {
+                console.log('Creando grafico liabilitiesChart...');
+                new Chart(liabilitiesCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Patrimonio Netto', 'Passività Correnti', 'Fondi', 'Debiti Finanziari M/L', 'Debiti Finanziari Breve'],
+                        datasets: [{
+                            data: [25.2, 45.0, 2.0, 16.0, 11.8],
+                            backgroundColor: ['#28a745', '#dc3545', '#6c757d', '#007bff', '#fd7e14']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Grafico 3.3: Evoluzione Struttura Impieghi
+            const investmentsCtx = document.getElementById('investmentsStructureChart');
+            if (investmentsCtx && !Chart.getChart(investmentsCtx)) {
+                console.log('Creando grafico investmentsStructureChart...');
+                new Chart(investmentsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2022', '2023', '2024'],
+                        datasets: [{
+                            label: 'Attivo Circolante',
+                            data: [5206157, 5137291, 5611283],
+                            backgroundColor: '#17a2b8'
+                        }, {
+                            label: 'Immobilizzazioni',
+                            data: [1309225, 2244569, 1874612],
+                            backgroundColor: '#6f42c1'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                stacked: true
+                            },
+                            y: {
+                                stacked: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Grafico 3.4: Composizione Patrimonio Netto 2024
+            const equityCtx = document.getElementById('equityCompositionChart');
+            if (equityCtx && !Chart.getChart(equityCtx)) {
+                console.log('Creando grafico equityCompositionChart...');
+                new Chart(equityCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Capitale Sociale', 'Riserve', 'Utile'],
+                        datasets: [{
+                            data: [5.3, 77.6, 17.0],
+                            backgroundColor: ['#007bff', '#28a745', '#ffc107']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Grafico 3.5: Composizione Passività Correnti 2024
+            const currentLiabilitiesCtx = document.getElementById('currentLiabilitiesChart');
+            if (currentLiabilitiesCtx && !Chart.getChart(currentLiabilitiesCtx)) {
+                console.log('Creando grafico currentLiabilitiesChart...');
+                try {
+                    new Chart(currentLiabilitiesCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Debiti Fornitori', 'Altri Debiti'],
+                            datasets: [{
+                                data: [2427998, 946418],
+                                backgroundColor: ['#fd7e14', '#e83e8c']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom'
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const ds = context.chart.data.datasets[context.datasetIndex];
+                                            const arr = Array.isArray(ds?.data) ? ds.data : [];
+                                            const total = arr.reduce((a, b) => a + b, 0);
+                                            const value = Number(context.raw) || 0;
+                                            const percentage = total ? ((value / total) * 100).toFixed(1) : '0.0';
+                                            return `${context.label}: €${value.toLocaleString()} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    console.log('Grafico 3.5 creato con successo!');
+                } catch (error) {
+                    console.error('Errore creazione grafico 3.5:', error);
+                }
+            }
+
+            // Grafico 4.1: Evoluzione PFN
+            const pfnCtx = document.getElementById('pfnTrendChart');
+            if (pfnCtx && !Chart.getChart(pfnCtx)) {
+                console.log('Creando grafico pfnTrendChart...');
+                new Chart(pfnCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2022', '2023', '2024'],
+                        datasets: [{
+                            label: 'Liquidità',
+                            data: [317631, 462144, 407313],
+                            borderColor: '#28a745',
+                            backgroundColor: '#28a745',
+                            fill: false
+                        }, {
+                            label: 'Debiti Finanziari',
+                            data: [1866483, 2427473, 2081631],
+                            borderColor: '#dc3545',
+                            backgroundColor: '#dc3545',
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+            
+            console.log('Inizializzazione grafici completata');
+        }
+    </script>
+     
+    <!-- Script ChatNode -->
+    <scan-chat data-bot-id="cb6b50b0-57d3-4fca-8b3e-b80091d8089f"></scan-chat>
+    <script src="../js/bundle.js"></script>
+</body>
+</html>

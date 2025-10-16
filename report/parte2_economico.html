@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Economica e Benchmark - AZIENDA TIPO SPA | SCAN V9</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+     <style>
+        .table-success-light { background-color: #d1e7dd !important; }
+        .table-warning-light { background-color: #fff3cd !important; }
+        .table-danger-light { background-color: #f8d7da !important; }
+     </style>
+</head>
+<body>
+
+ <!-- Sidebar -->
+    <aside class="sidebar no-print">
+        <div class="sidebar-header"> <img src="../assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;"> <h5>AZIENDA TIPO SPA</h5> </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <li class="nav-item"> <a class="nav-link" href="../dashboard_v2.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard </a> </li>
+            <li class="nav-title">Analisi Dettagliata</li>
+            <li class="nav-item"> <a class="nav-link" href="parte1_sintesi.html"> <i class="fas fa-file-alt fa-fw"></i> Sintesi e Profilo </a> </li>
+            <li class="nav-item"> <a class="nav-link active" href="parte2_economico.html"> <i class="fas fa-balance-scale fa-fw"></i> Analisi Economica </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte3_patrimoniale.html"> <i class="fas fa-landmark fa-fw"></i> Analisi Patrimoniale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte4_bancabilita.html"> <i class="fas fa-university fa-fw"></i> Bancabilità </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte5_circolante_flussi.html"> <i class="fas fa-sync-alt fa-fw"></i> Circolante e Flussi </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte6_rischi-raccomandazioni.html"> <i class="fas fa-exclamation-triangle fa-fw"></i> Rischi e Azioni </a> </li>
+            <li class="nav-title">Approfondimenti</li>
+            <li class="nav-item"> <a class="nav-link" href="irp_dettaglio.html"> <i class="fas fa-shield-alt fa-fw"></i> Dettaglio IRP </a> </li>
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Report Dettagliato: Analisi Economica e Benchmark</h5>
+                <p class="mb-0">AZIENDA TIPO SPA | <span class="report-date">01 Ottobre 2025</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <span id="irp-header-badge" class="badge me-3"></span> <!-- Badge IRP -->
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> AZIENDA TIPO SPA </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">AZIENDA TIPO SPA</span></h1>
+            <p class="text-center mb-0">Report Dettagliato: Analisi Economica e Benchmark | <span class="report-date">01 Ottobre 2025</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO SPECIFICO PARTE 2 - V9 - Updated for L IMPRENDITORE -->
+            <!-- ================================================================ -->
+
+             <h2 class="section-title" id="economic-analysis"><i class="fas fa-balance-scale me-2"></i>SEZIONE 2.1: ANALISI ECONOMICA</h2>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.1 Conto Economico Riclassificato</h5></div>
+                <div class="card-body">
+                    <p>Il conto economico riclassificato evidenzia la struttura dei costi e dei ricavi di AZIENDA TIPO SPA nel periodo 2022-2024, consentendo di valutare la redditività operativa e netta nel settore del commercio all'ingrosso di materiali da costruzione.</p>
+
+                     <h6 class="mt-4 text-center small">Grafico 2.1: Andamento Ricavi ed EBITDA 2022-2024 (€000 e %)</h6>
+                     <div class="chart-container mb-4" style="height: 350px;">
+                         <canvas id="economicTrendChart"></canvas>
+                     </div>
+
+                    <h6 class="mt-4">Tabella 2.1: Conto Economico Riclassificato 2022-2024 (valori in €)</h6>
+                     <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                             <thead class="table-light">
+                                 <tr><th>Voce</th><th class="text-end">2022</th><th class="text-end">% Ricavi</th><th class="text-end">2023</th><th class="text-end">% Ricavi</th><th class="text-end">2024</th><th class="text-end">% Ricavi</th><th class="text-end">Var. % 23-24</th></tr>
+                             </thead>
+                             <tbody>
+                                 <tr><td>Ricavi</td><td class="text-end">7.184.932</td><td class="text-end">100,0%</td><td class="text-end">6.595.770</td><td class="text-end">100,0%</td><td class="text-end">7.471.433</td><td class="text-end">100,0%</td><td class="text-success">+13,28%</td></tr>
+                                 <tr><td>Valore Aggiunto su Consumi</td><td class="text-end">1.844.398</td><td class="text-end">25,7%</td><td class="text-end">1.968.046</td><td class="text-end">29,8%</td><td class="text-end">2.270.172</td><td class="text-end">30,4%</td><td class="text-success">+15,35%</td></tr>
+                                 <tr><td>Margine di Contribuzione</td><td class="text-end">1.353.744</td><td class="text-end">18,8%</td><td class="text-end">1.344.589</td><td class="text-end">20,4%</td><td class="text-end">1.496.969</td><td class="text-end">20,0%</td><td class="text-success">+11,33%</td></tr>
+                                 <tr class="table-success fw-bold"><td>EBITDA</td><td class="text-end">440.895</td><td class="text-end">6,1%</td><td class="text-end">414.025</td><td class="text-end">6,3%</td><td class="text-end">600.662</td><td class="text-end">8,0%</td><td class="text-success">+45,08%</td></tr>
+                                 <tr><td>EBIT (Reddito Operativo)</td><td class="text-end">218.171</td><td class="text-end">3,0%</td><td class="text-end">248.222</td><td class="text-end">3,8%</td><td class="text-end">358.719</td><td class="text-end">4,8%</td><td class="text-success">+44,51%</td></tr>
+                                 <tr><td>Margine Ante Gestione Fin.</td><td class="text-end">510.921</td><td class="text-end">7,1%</td><td class="text-end">588.318</td><td class="text-end">8,9%</td><td class="text-end">504.945</td><td class="text-end">6,8%</td><td class="text-danger">-14,17%</td></tr>
+                                 <tr><td>Margine Corrente</td><td class="text-end">496.389</td><td class="text-end">6,9%</td><td class="text-end">549.130</td><td class="text-end">8,3%</td><td class="text-end">433.556</td><td class="text-end">5,8%</td><td class="text-danger">-21,05%</td></tr>
+                                 <tr><td>Risultato Ante Imposte</td><td class="text-end">496.389</td><td class="text-end">6,9%</td><td class="text-end">549.130</td><td class="text-end">8,3%</td><td class="text-end">433.556</td><td class="text-end">5,8%</td><td class="text-danger">-21,05%</td></tr>
+                                 <tr class="table-success fw-bold"><td>Utile/Perdita d'esercizio</td><td class="text-end">391.028</td><td class="text-end">5,4%</td><td class="text-end">418.075</td><td class="text-end">6,3%</td><td class="text-end">321.084</td><td class="text-end">4,3%</td><td class="text-danger">-23,20%</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+
+                    <h6 class="mt-4">Analisi della composizione dei costi</h6>
+                     <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                             <thead class="table-light">
+                                 <tr><th>Categoria di costo</th><th class="text-end">2022</th><th class="text-end">% Ricavi</th><th class="text-end">2023</th><th class="text-end">% Ricavi</th><th class="text-end">2024</th><th class="text-end">% Ricavi</th><th class="text-end">Var.% 23-24</th></tr>
+                             </thead>
+                             <tbody>
+                                 <tr><td>Acquisti</td><td class="text-end">5.340.534</td><td class="text-end">74,3%</td><td class="text-end">4.627.724</td><td class="text-end">70,2%</td><td class="text-end">5.201.261</td><td class="text-end">69,6%</td><td class="text-danger">+12,39%</td></tr>
+                                 <tr><td>Costi variabili di produzione</td><td class="text-end">490.654</td><td class="text-end">6,8%</td><td class="text-end">623.457</td><td class="text-end">9,5%</td><td class="text-end">773.203</td><td class="text-end">10,3%</td><td class="text-danger">+24,02%</td></tr>
+                                 <tr><td>Costi fissi</td><td class="text-end">912.849</td><td class="text-end">12,7%</td><td class="text-end">930.564</td><td class="text-end">14,1%</td><td class="text-end">896.307</td><td class="text-end">12,0%</td><td class="text-success">-3,68%</td></tr>
+                                 <tr><td>Costo del Personale</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">482.442</td><td class="text-end">7,3%</td><td class="text-end">547.277</td><td class="text-end">7,3%</td><td class="text-danger">+13,44%</td></tr>
+                                 <tr><td>Ammortamenti</td><td class="text-end">222.724</td><td class="text-end">3,1%</td><td class="text-end">165.803</td><td class="text-end">2,5%</td><td class="text-end">241.943</td><td class="text-end">3,2%</td><td class="text-danger">+45,92%</td></tr>
+                                 <tr><td>Oneri finanziari</td><td class="text-end">14.532</td><td class="text-end">0,2%</td><td class="text-end">39.188</td><td class="text-end">0,6%</td><td class="text-end">71.389</td><td class="text-end">1,0%</td><td class="text-danger">+82,12%</td></tr>
+                                 <tr><td>Imposte</td><td class="text-end">105.361</td><td class="text-end">1,5%</td><td class="text-end">131.055</td><td class="text-end">2,0%</td><td class="text-end">112.472</td><td class="text-end">1,5%</td><td class="text-success">-14,18%</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+
+                    <h6 class="mt-4">Analisi del Conto Economico (AZIENDA TIPO SPA):</h6>
+                    <ol class="small">
+                        <li><strong>Ricavi:</strong> Significativo incremento (+13,28%) nel 2024 rispetto al 2023, evidenziando una notevole ripresa dopo la contrazione dell'anno precedente (-8,20% nel 2023 vs 2022).</li>
+                        <li><strong>Valore Aggiunto (30,4%):</strong> Incremento al 30,4% dei ricavi nel 2024 (+15,35% rispetto al 2023), indicativo di una migliorata efficienza negli acquisti e consumi.</li>
+                        <li><strong>Margine di Contribuzione (20,0%):</strong> Lieve contrazione dell'incidenza sui ricavi (20,0% vs 20,4% nel 2023), ma con un incremento del valore assoluto (+11,33%).</li>
+                        <li><strong>EBITDA (8,0%):</strong> Notevole incremento al valore assoluto (600.662 €, +45,08% rispetto al 2023), con miglioramento dell'incidenza sui ricavi (8,0% vs 6,3% nel 2023).</li>
+                        <li><strong>EBIT (4,8%):</strong> Significativo miglioramento (+44,51%) rispetto al 2023, allineandosi ai benchmark di settore.</li>
+                        <li><strong>Utile Netto (4,3%):</strong> Significativa contrazione (-23,20%) rispetto al 2023, imputabile principalmente all'incremento degli oneri finanziari (+82,12%) e alla riduzione dei ricavi diversi di gestione.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.2 Analisi della Marginalità</h5></div>
+                 <div class="card-body">
+                    <p>L'analisi della marginalità valuta la capacità di generare valore aggiunto nel settore del commercio all'ingrosso di materiali da costruzione.</p>
+                    <div class="row">
+                        <div class="col-lg-7 mb-3 mb-lg-0">
+                            <h6 class="text-center small">Grafico 2.2: Evoluzione delle Principali Marginalità (%)</h6>
+                             <div class="chart-container" style="height: 350px;">
+                                 <canvas id="marginalityChart"></canvas>
+                             </div>
+                        </div>
+                         <div class="col-lg-5">
+                             <h6>Tabella 2.2: Evoluzione Indici di Marginalità (AZIENDA TIPO SPA)</h6>
+                             <div class="table-responsive">
+                                <table class="table table-sm table-striped table-hover">
+                                     <thead><tr><th>Indicatore</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Trend</th></tr></thead>
+                                     <tbody>
+                                         <tr><td>Valore Aggiunto/Ricavi</td><td class="text-end">25,7%</td><td class="text-end">29,8%</td><td class="text-end">30,4%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>MdC/Ricavi</td><td class="text-end">18,8%</td><td class="text-end">20,4%</td><td class="text-end">20,0%</td><td class="text-danger"><i class="fas fa-arrow-down"></i></td></tr>
+                                         <tr><td>EBITDA/Ricavi</td><td class="text-end">6,1%</td><td class="text-end">6,3%</td><td class="text-end">8,0%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>ROS (EBIT/Ricavi)</td><td class="text-end">3,0%</td><td class="text-end">3,8%</td><td class="text-end">4,8%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>Utile Netto/Ricavi</td><td class="text-end">5,4%</td><td class="text-end">6,3%</td><td class="text-end">4,3%</td><td class="text-danger"><i class="fas fa-arrow-down"></i></td></tr>
+                                         <tr class="table-secondary"><td>Break-Even Point (€)</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">5.766.028</td><td class="text-warning"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr class="table-secondary"><td>Margine Sicurezza</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">22,96%</td><td class="text-warning"><i class="fas fa-check"></i></td></tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                             <h6 class="mt-3">Break-Even e Leva Operativa (2024 - AZIENDA TIPO SPA)</h6>
+                             <div class="alert-box alert-success small mt-2 p-2">
+                                 <ul class="list-unstyled mb-0">
+                                     <li><i class="fas fa-bullseye me-1"></i> BEP: €5.766.028 | Margine Sicurezza: 22,96% (Eccellente)</li>
+                                     <li><i class="fas fa-calculator me-1"></i> Moltiplicatore CF: 4,99</li>
+                                     <li><i class="fas fa-arrows-alt-v me-1"></i> Variazione ricavi per EBIT=0: -22,96% | Variazione CF per EBIT=0: +22,96%</li>
+                                 </ul>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">2.1.3 Struttura e Dettaglio Principali Costi</h5></div>
+                 <div class="card-body">
+                     <p>Analisi delle principali voci di costo e loro incidenza nel settore del commercio all'ingrosso di materiali da costruzione.</p>
+                     <h6 class="mt-4">Tabella 2.3: Struttura dei Costi 2022-2024 (AZIENDA TIPO SPA)</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Categoria di Costo</th><th class="text-end">2022</th><th class="text-end">% Ricavi</th><th class="text-end">2023</th><th class="text-end">% Ricavi</th><th class="text-end">2024</th><th class="text-end">% Ricavi</th><th>Var%</th><th>Valutazione</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Acquisti e consumi</td><td class="text-end">5.340.534</td><td class="text-end">74,3%</td><td class="text-end">4.627.724</td><td class="text-end">70,2%</td><td class="text-end">5.201.261</td><td class="text-end">69,6%</td><td class="text-success">-0,6%</td><td><span class="status-badge bg-success">Miglioramento</span></td></tr>
+                                <tr><td>Costi variabili produzione</td><td class="text-end">490.654</td><td class="text-end">6,8%</td><td class="text-end">623.457</td><td class="text-end">9,5%</td><td class="text-end">773.203</td><td class="text-end">10,3%</td><td class="text-danger">+24,0%</td><td><span class="status-badge bg-warning">In aumento</span></td></tr>
+                                <tr><td>Costo del personale</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">482.442</td><td class="text-end">7,3%</td><td class="text-end">547.277</td><td class="text-end">7,3%</td><td class="text-danger">+13,4%</td><td><span class="status-badge bg-success">Stabile</span></td></tr>
+                                <tr><td>Godimento beni terzi</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">448.122</td><td class="text-end">6,8%</td><td class="text-end">349.030</td><td class="text-end">4,7%</td><td class="text-success">-22,1%</td><td><span class="status-badge bg-success">Miglioramento</span></td></tr>
+                                <tr><td>Ammortamenti</td><td class="text-end">222.724</td><td class="text-end">3,1%</td><td class="text-end">165.803</td><td class="text-end">2,5%</td><td class="text-end">241.943</td><td class="text-end">3,2%</td><td class="text-danger">+45,9%</td><td><span class="status-badge bg-warning">In aumento</span></td></tr>
+                                <tr><td>Oneri finanziari</td><td class="text-end">14.532</td><td class="text-end">0,2%</td><td class="text-end">39.188</td><td class="text-end">0,6%</td><td class="text-end">71.389</td><td class="text-end">1,0%</td><td class="text-danger">+82,1%</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                            </tbody>
+                         </table>
+                     </div>
+                     <h6 class="mt-4">Analisi del Costo del Personale</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Dettaglio</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th class="text-end">Var.% 23-24</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Numero dipendenti</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td></tr>
+                                <tr><td>Costo totale personale (€)</td><td class="text-end">n.d.</td><td class="text-end">482.442</td><td class="text-end">547.277</td><td class="text-danger">+13,4%</td></tr>
+                                <tr><td>Costo medio per dipendente (€)</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td></tr>
+                                <tr><td>Incidenza su ricavi (%)</td><td class="text-end">n.d.</td><td class="text-end">7,3%</td><td class="text-end">7,3%</td><td class="text-success">0,0 p.p.</td></tr>
+                                <tr><td>Ricavi per dipendente (€)</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td></tr>
+                            </tbody>
+                         </table>
+                     </div>
+                     <h6 class="mt-4">Approfondimento (AZIENDA TIPO SPA):</h6>
+                     <ul class="small">
+                          <li><strong>Acquisti e consumi (69,6%):</strong> Leggera riduzione dell'incidenza rispetto al 2023, evidenziando un modesto miglioramento dell'efficienza negli approvvigionamenti.</li>
+                          <li><strong>Costi variabili produzione (+24,02%):</strong> Incremento significativo che suggerisce un'intensificazione dell'attività produttiva, probabilmente legata a modifiche nei mix di prodotto/servizio.</li>
+                          <li><strong>Costo del personale (7,3%):</strong> Stabilità dell'incidenza percentuale a fronte di un incremento del valore assoluto (+13,44%) proporzionale all'aumento dei ricavi.</li>
+                          <li><strong>Godimento beni terzi (-22,11%):</strong> Significativa riduzione, potenzialmente legata alla conclusione di contratti di locazione o leasing, o a una rinegoziazione vantaggiosa.</li>
+                          <li><strong>Oneri finanziari (+82,12%):</strong> Notevole aumento che segnala un incremento dell'indebitamento finanziario e/o un aumento dei tassi di interesse, elemento da monitorare con attenzione.</li>
+                     </ul>
+                 </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.4 Indici di Redditività</h5></div>
+                 <div class="card-body">
+                     <p>Analisi della capacità di generare ritorni adeguati nel settore del commercio all'ingrosso di materiali da costruzione.</p>
+                      <div class="row">
+                         <div class="col-lg-7 mb-3 mb-lg-0">
+                             <h6>Tabella 2.4: Indici di Redditività 2022-2024 (AZIENDA TIPO SPA)</h6>
+                              <div class="table-responsive">
+                                 <table class="table table-sm table-striped table-hover">
+                                     <thead class="table-light"><tr><th>Indice</th><th>Formula</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Soglia</th><th>Valutazione</th></tr></thead>
+                                     <tbody>
+                                         <tr><td>ROE</td><td>Utile/PN</td><td class="text-end">34,22%</td><td class="text-end">26,78%</td><td class="text-end">17,05%</td><td>> 8%</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                         <tr><td>ROI</td><td>EBIT/CIN</td><td class="text-end">9,35%</td><td class="text-end">5,24%</td><td class="text-end">9,66%</td><td>> 8%</td><td><span class="status-badge bg-success">Ottimo</span></td></tr>
+                                         <tr><td>ROS</td><td>EBIT/Ricavi</td><td class="text-end">3,0%</td><td class="text-end">3,8%</td><td class="text-end">4,8%</td><td>> 4%</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                                         <tr><td>EBITDA Margin</td><td>EBITDA/Ricavi</td><td class="text-end">6,1%</td><td class="text-end">6,3%</td><td class="text-end">8,0%</td><td>> 8%</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                                         <tr><td>Redditività Netta</td><td>Utile/Ricavi</td><td class="text-end">5,4%</td><td class="text-end">6,3%</td><td class="text-end">4,3%</td><td>> 2%</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                                         <tr><td>Turnover</td><td>Ricavi/CIN</td><td class="text-end">3,05</td><td class="text-end">1,41</td><td class="text-end">2,10</td><td>> 1,5</td><td><span class="status-badge bg-success">Buono</span></td></tr>
+                                         <tr><td>Cash Flow / Ricavi</td><td>CF Op./Ricavi</td><td class="text-end">3,0%</td><td class="text-end">10,7%</td><td class="text-end">2,1%</td><td>> 8%</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
+                          <div class="col-lg-5">
+                              <h6 class="text-center small">Grafico 2.3: Andamento Redditività (%)</h6>
+                              <div class="chart-container" style="height: 280px;"> <canvas id="profitabilityIndicesChart"></canvas> </div>
+                         </div>
+                     </div>
+                      <h6 class="mt-4">Analisi (AZIENDA TIPO SPA):</h6>
+                      <ul class="small">
+                        <li><strong>ROE (17,05%):</strong> Valore eccellente, significativamente superiore alla soglia minima dell'8%, pur in diminuzione rispetto agli anni precedenti (26,78% nel 2023 e 34,22% nel 2022).</li>
+                        <li><strong>ROI (9,66%):</strong> Valore in significativo miglioramento rispetto al 2023 (5,24%) e allineato al 2022 (9,35%), indicando un'eccellente efficienza del capitale investito.</li>
+                        <li><strong>ROS (4,8%):</strong> In costante miglioramento nel triennio (3,0% nel 2022 e 3,8% nel 2023), posizionandosi all'interno del benchmark di settore (4-6%).</li>
+                        <li><strong>EBITDA Margin (8,0%):</strong> Ottima performance, in miglioramento rispetto agli anni precedenti (6,1% nel 2022 e 6,3% nel 2023), allineata alla soglia ottimale.</li>
+                        <li><strong>Cash Flow / Ricavi (2,1%):</strong> Valore fortemente ridotto rispetto al 2023 (10,7%) e sotto la soglia ottimale dell'8%, segnale critico di ridotta capacità di generazione di cassa.</li>
+                        <li><strong>Turnover (2,10):</strong> Buona rotazione del capitale, in miglioramento rispetto al 2023 (1,41) ma inferiore al 2022 (3,05), indicando un'adeguata efficienza nell'utilizzo delle risorse.</li>
+                      </ul>
+                 </div>
+            </div>
+
+             <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.5 Effetto Leva Finanziaria</h5></div>
+                 <div class="card-body">
+                     <p>Valutazione dell'impatto dell'indebitamento sulla redditività del capitale proprio nel contesto del commercio all'ingrosso di materiali da costruzione.</p>
+                      <div class="row">
+                          <div class="col-lg-7 mb-3 mb-lg-0">
+                              <h6>Tabella 2.5: Analisi Effetto Leva 2022-2024 (AZIENDA TIPO SPA)</h6>
+                              <div class="table-responsive">
+                                 <table class="table table-sm table-striped table-hover">
+                                      <thead><tr><th>Parametro</th><th>Formula</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th class="text-end">Variazione 23-24</th></tr></thead>
+                                      <tbody>
+                                          <tr><td>ROI</td><td>EBIT/CIN</td><td class="text-end">9,35%</td><td class="text-end">5,24%</td><td class="text-end">9,66%</td><td class="text-end">+4,42 p.p.</td></tr>
+                                          <tr><td>Costo medio del debito (i)</td><td>Oneri Fin./Debiti Fin.</td><td class="text-end">0,78%</td><td class="text-end">1,61%</td><td class="text-end">4,37%</td><td class="text-end">+2,76 p.p.</td></tr>
+                                          <tr><td>Spread (ROI - i)</td><td>ROI - i</td><td class="text-end">8,57%</td><td class="text-end">3,63%</td><td class="text-end">5,29%</td><td class="text-end">+1,66 p.p.</td></tr>
+                                          <tr><td>Rapporto D/E (Debt/Equity)</td><td>Debiti Fin./PN</td><td class="text-end">1,63</td><td class="text-end">1,56</td><td class="text-end">1,11</td><td class="text-end">-0,45</td></tr>
+                                          <tr class="table-secondary"><td>Effetto leva (ROI - i) × D/E</td><td>(ROI - i) × D/E</td><td class="text-end">13,97%</td><td class="text-end">5,66%</td><td class="text-end">5,87%</td><td class="text-end">+0,21 p.p.</td></tr>
+                                          <tr><td>ROE teorico (ROI + effetto leva)</td><td>ROI + Effetto Leva</td><td class="text-end">23,32%</td><td class="text-end">10,90%</td><td class="text-end">15,53%</td><td class="text-end">+4,63 p.p.</td></tr>
+                                          <tr class="fw-bold"><td>ROE effettivo</td><td>Utile Netto/PN</td><td class="text-end">34,22%</td><td class="text-end">26,78%</td><td class="text-end">17,05%</td><td class="text-end">-9,73 p.p.</td></tr>
+                                          <tr><td>Differenza (ROE effettivo - ROE teorico)</td><td>ROE - ROE teorico</td><td class="text-end">10,90%</td><td class="text-end">15,88%</td><td class="text-end">1,52%</td><td class="text-end">-14,36 p.p.</td></tr>
+                                      </tbody>
+                                 </table>
+                              </div>
+                          </div>
+                          <div class="col-lg-5">
+                               <h6 class="text-center small">Grafico 2.4: Evoluzione della Struttura Finanziaria</h6>
+                               <div class="chart-container" style="height: 250px;"> <canvas id="leverageChart"></canvas> </div>
+                                <h6 class="mt-4">Analisi Leva (AZIENDA TIPO SPA):</h6>
+                               <ul class="small list-unstyled">
+                                <li><i class="fas fa-info-circle text-primary me-1"></i> Il differenziale di leva (ROI-i) pari a 5,29% è in miglioramento rispetto al 2023 (3,63%), ma inferiore al 2022 (8,57%).</li>
+                                <li><i class="fas fa-exclamation-circle text-warning me-1"></i> L'incremento del costo medio del debito (dal 0,78% nel 2022 al 4,37% nel 2024) ha parzialmente eroso il vantaggio della leva finanziaria.</li>
+                                <li><i class="fas fa-arrow-down text-danger me-1"></i> Il rapporto D/E (1,11) evidenzia una progressiva riduzione dell'indebitamento rispetto al patrimonio netto (1,63 nel 2022 e 1,56 nel 2023).</li>
+                                <li><i class="fas fa-lightbulb text-warning me-1"></i> Il contributo dell'effetto leva al ROE è pari a 5,87% nel 2024, stabile rispetto al 2023 (5,66%) ma significativamente inferiore al 2022 (13,97%).</li>
+                                <li><i class="fas fa-chart-line text-success me-1"></i> AZIENDA TIPO SPA sta progressivamente riducendo il proprio grado di leva finanziaria, privilegiando una struttura patrimoniale più solida a scapito di una potenziale maggiore redditività.</li>
+                               </ul>
+                          </div>
+                      </div>
+                 </div>
+            </div>
+
+             <h2 class="section-title mt-5" id="benchmark"><i class="fas fa-chart-bar me-2"></i>SEZIONE 2.2: BENCHMARK E POSIZIONAMENTO COMPETITIVO</h2>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.2.1 Posizionamento Competitivo</h5></div>
+                 <div class="card-body">
+                     <p>Valutazione della performance rispetto al settore "Commercio all'ingrosso di altri materiali da costruzione" (ATECO 46.73.29).</p>
+                     <div class="row">
+                         <div class="col-lg-7 mb-3 mb-lg-0">
+                              <h6 class="text-center small">Grafico 2.5: Posizionamento Competitivo (Base 100 = Media Settore)</h6>
+                             <div class="chart-container" style="height: 350px;"> <canvas id="benchmarkRadarChart"></canvas>          
+                                 <script>
+                                     document.addEventListener('DOMContentLoaded', function() {
+                                         const ctxBenchmarkRadar = document.getElementById('benchmarkRadarChart');
+
+                                         if (ctxBenchmarkRadar) {
+                                             try {
+                                                  const benchmarkRadarData = {
+                                                     labels: ["Crescita Ricavi", "EBITDA Margin", "ROI", "Turnover", "Costo Personale (inv)", "PFN/EBITDA (inv)", "D/E (inv)"],
+                                                     datasets: [
+                                                         {
+                                                             label: "AZIENDA TIPO SPA",
+                                                             data: [156, 141, 105, 145, 92, 200, 200],
+                                                             backgroundColor: "rgba(25, 25, 112, 0.3)",
+                                                             borderColor: "rgba(25, 25, 112, 1)",
+                                                             borderWidth: 2, pointBackgroundColor: "rgba(25, 25, 112, 1)", pointBorderColor: "#fff",
+                                                             pointHoverBackgroundColor: "#fff", pointHoverBorderColor: "rgba(25, 25, 112, 1)"
+                                                         },
+                                                         {
+                                                             label: "Media Settore",
+                                                             data: [100, 100, 100, 100, 100, 100, 100],
+                                                             backgroundColor: "rgba(217, 140, 0, 0.3)",
+                                                             borderColor: "rgba(217, 140, 0, 1)",
+                                                             borderWidth: 2, pointBackgroundColor: "rgba(217, 140, 0, 1)", pointBorderColor: "#fff",
+                                                             pointHoverBackgroundColor: "#fff", pointHoverBorderColor: "rgba(217, 140, 0, 1)"
+                                                         }
+                                                     ]
+                                                 };
+
+                                                 const benchmarkRadarOptions = {
+                                                     responsive: true,
+                                                     maintainAspectRatio: false,
+                                                       scales: {
+                                                          r: {
+                                                              angleLines: { color: '#e0e0e0' }, grid: { color: '#e0e0e0' },
+                                                              pointLabels: { font: { size: 10 } },
+                                                              ticks: {
+                                                                  backdropColor: 'rgba(255, 255, 255, 0.75)', font: { size: 9 },
+                                                                  maxTicksLimit: 5,
+                                                              },
+                                                              suggestedMin: 0,
+                                                          }
+                                                       },
+                                                       plugins: {
+                                                            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15, font: { size: 11 } } },
+                                                            title: { display: false },
+                                                            tooltip: {
+                                                                backgroundColor: 'rgba(0, 0, 0, 0.8)', titleFont: { weight: 'bold', size: 13 },
+                                                                bodyFont: { size: 12 }, padding: 10, cornerRadius: 4, displayColors: true, boxPadding: 4,
+                                                                callbacks: {
+                                                                    label: function(context) {
+                                                                        let label = context.dataset.label || '';
+                                                                        if (label) label += ': ';
+                                                                        if (context.parsed.r !== null) { label += context.parsed.r.toFixed(1); }
+                                                                        else { label += 'N/D'; }
+                                                                        return label;
+                                                                    }
+                                                                }
+                                                            }
+                                                       },
+                                                       animation: { duration: 400 }
+                                                 };
+
+                                                 const existingChart = Chart.getChart(ctxBenchmarkRadar);
+                                                 if (existingChart instanceof Chart) {
+                                                     existingChart.destroy();
+                                                 }
+
+                                                 new Chart(ctxBenchmarkRadar, {
+                                                     type: 'radar',
+                                                     data: benchmarkRadarData,
+                                                     options: benchmarkRadarOptions
+                                                 });
+                                                 console.log("Grafico benchmarkRadarChart inizializzato direttamente in HTML.");
+
+                                             } catch (error) {
+                                                 console.error("Errore inizializzazione grafico benchmarkRadarChart in HTML:", error);
+                                                  const ctx = ctxBenchmarkRadar.getContext('2d');
+                                                   if (ctx) {
+                                                       ctx.clearRect(0, 0, ctxBenchmarkRadar.width, ctxBenchmarkRadar.height);
+                                                       ctx.font = '14px Titillium Web, sans-serif';
+                                                       ctx.fillStyle = '#dc3545';
+                                                       ctx.textAlign = 'center';
+                                                       ctx.fillText('Errore durante il caricamento del grafico.', ctxBenchmarkRadar.width / 2, ctxBenchmarkRadar.height / 2);
+                                                   }
+                                             }
+                                         } else {
+                                              console.warn("Canvas 'benchmarkRadarChart' non trovato.");
+                                         }
+                                     });
+                                 </script>
+                                 </div>
+                         </div>
+                         <div class="col-lg-5">
+                              <h6>Tabella 2.6: Posizionamento Competitivo 2024 (AZIENDA TIPO SPA)</h6>
+                              <div class="table-responsive">
+                                <table class="table table-sm table-striped table-hover">
+                                    <thead><tr><th>Indicatore</th><th>AZIENDA TIPO</th><th>Media Sett.</th><th>Gap</th><th>Valutazione</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Crescita ricavi</td><td>+13,28%</td><td>-0,5/-4,9%</td><td class="text-success">+16,7 p.p.</td><td><span class="status-badge bg-success">Superiore</span></td></tr>
+                                        <tr><td>EBITDA Margin</td><td>8,0%</td><td>8-10%</td><td class="text-danger">-0,5 p.p.</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                                        <tr><td>ROI</td><td>9,66%</td><td>6-10%</td><td class="text-success">+1,66 p.p.</td><td><span class="status-badge bg-success">Ottimo</span></td></tr>
+                                        <tr><td>ROE</td><td>17,05%</td><td>8-12%</td><td class="text-success">+5,05 p.p.</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>Turnover</td><td>2,10</td><td>1,5-2,5</td><td class="text-success">+0,10</td><td><span class="status-badge bg-success">Buono</span></td></tr>
+                                        <tr><td>PFN/EBITDA</td><td>2,79</td><td>0,5-2,0</td><td class="text-danger">+1,29</td><td><span class="status-badge bg-warning">Elevato</span></td></tr>
+                                        <tr><td>Leva D/E</td><td>1,11</td><td>0,8-1,5</td><td class="text-success">-0,19</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                                        <tr><td>Giorni Crediti Clienti</td><td>145</td><td>80-100</td><td class="text-danger">+45</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                        <tr><td>Ciclo Circolante</td><td>111</td><td>70-90</td><td class="text-danger">+31</td><td><span class="status-badge bg-warning">Problematico</span></td></tr>
+                                    </tbody>
+                                </table>
+                              </div>
+                         </div>
+                     </div>
+                      <h6 class="mt-4">Analisi posizionamento (AZIENDA TIPO SPA):</h6>
+                      <p class="small mb-0">AZIENDA TIPO SPA presenta un <strong>posizionamento complessivamente positivo</strong> rispetto al settore. Eccelle in termini di crescita dei ricavi (+13,28% vs contrazione del mercato), redditività operativa (ROI 9,66% vs 6-10%) e redditività del capitale proprio (ROE 17,05% vs 8-12%). Le <strong>principali criticità</strong> riguardano la gestione del capitale circolante, con tempi di incasso significativamente superiori ai benchmark (145 giorni vs 80-100 giorni) e un ciclo del circolante più lungo della media (111 giorni vs 70-90 giorni). Il rapporto PFN/EBITDA (2,79) è superiore al benchmark di settore (0,5-2,0), indicando un livello di indebitamento finanziario netto relativamente elevato rispetto alla capacità di generazione di cassa operativa.</p>
+                 </div>
+            </div>
+
+             <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">2.2.2 Gap Analysis vs Best Practice</h5></div>
+                  <div class="card-body">
+                     <p>Identificazione aree di miglioramento rispetto alle best practice del settore del commercio all'ingrosso di materiali da costruzione.</p>
+                     <h6 class="mt-4">Tabella 2.7: Gap Analysis 2024 (AZIENDA TIPO SPA)</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light"> <tr><th>Area</th><th>Situazione Attuale</th><th>Benchmark</th><th>Gap</th><th>Valutazione</th></tr></thead>
+                             <tbody>
+                                <tr><td>Cash Flow Operativo</td><td>2,1% dei ricavi</td><td>5-8% dei ricavi</td><td class="text-danger">-3,4 p.p.</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                <tr><td>Gestione Crediti Clienti</td><td>DSO: 145 giorni</td><td>80-100 giorni</td><td class="text-danger">+45 giorni</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                <tr><td>Gestione Debiti Fornitori</td><td>DPO: 136 giorni</td><td>90-120 giorni</td><td class="text-success">+16 giorni</td><td><span class="status-badge bg-success">Superiore</span></td></tr>
+                                <tr><td>Ciclo del Circolante</td><td>111 giorni</td><td>70-90 giorni</td><td class="text-danger">+31 giorni</td><td><span class="status-badge bg-warning">Problematico</span></td></tr>
+                                <tr><td>PFN/EBITDA</td><td>2,79</td><td>0,5-2,0</td><td class="text-danger">+1,29</td><td><span class="status-badge bg-warning">Elevato</span></td></tr>
+                                <tr><td>Oneri finanziari</td><td>+82,12%</td><td>Stabile/In diminuzione</td><td class="text-danger">Forte aumento</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                <tr><td>Margine di Contribuzione</td><td>20,0% dei ricavi</td><td>24-30% dei ricavi</td><td class="text-danger">-4,0 p.p.</td><td><span class="status-badge bg-warning">Sotto benchmark</span></td></tr>
+                                <tr><td>DSCR</td><td>0,78</td><td>> 1,0</td><td class="text-danger">-0,22</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                  </div>
+             </div>
+
+             <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">2.2.3 Azioni di Miglioramento Suggerite</h5></div>
+                  <div class="card-body">
+                      <h6 class="mt-4">Tabella 2.8: Piano di Azione Economico (Sintesi - AZIENDA TIPO SPA)</h6>
+                      <div class="table-responsive">
+                          <table class="table table-sm table-hover action-table">
+                              <thead class="table-light"><tr><th><i class="fas fa-flag me-1"></i> Area</th><th><i class="fas fa-wrench me-1"></i> Azione Suggerita</th><th><i class="fas fa-chart-line me-1"></i> Effetti Previsti</th><th><i class="fas fa-coins me-1"></i> Net Benefit Stimato</th></tr></thead>
+                              <tbody>
+                                  <tr><td>Gestione Crediti</td><td>Implementazione sistema di monitoraggio e incentivi per pagamenti anticipati</td><td>Riduzione DSO da 145 a 100 giorni</td><td class="text-success">Liberazione liquidità: €700-950k</td></tr>
+                                  <tr><td>Ciclo del circolante</td><td>Revisione delle politiche di credito commerciale e introduzione di sistemi di incentivazione all'incasso</td><td>Riduzione del ciclo del circolante di 20-30 giorni</td><td class="text-success">Liberazione liquidità: €700-950k</td></tr>
+                                  <tr><td>PFN/EBITDA</td><td>Elaborazione di un piano di deleveraging tramite destinazione prioritaria dei flussi di cassa alla riduzione del debito</td><td>Riduzione PFN/EBITDA da 2,79 a 1,8-2,0</td><td class="text-success">Riduzione PFN: €500-600k</td></tr>
+                                  <tr><td>Cash Flow Operativo</td><td>Ottimizzazione della pianificazione finanziaria con focus sulla sincronizzazione dei flussi in entrata e uscita</td><td>Incremento CF Op./Ricavi da 2,1% a 5,0%</td><td class="text-success">Incremento cassa: €180-220k/anno</td></tr>
+                                  <tr><td>Oneri finanziari</td><td>Rinegoziazione delle condizioni di finanziamento e diversificazione delle fonti</td><td>Riduzione del costo medio del debito di 1,0-1,5%</td><td class="text-success">Risparmio: €20-30k/anno</td></tr>
+                                  <tr><td>Redditività</td><td>Implementazione di politiche di efficientamento operativo e ottimizzazione fiscale</td><td>Incremento ROE di 2-3%</td><td class="text-success">Incremento utile: €40-60k/anno</td></tr>
+                              </tbody>
+                          </table>
+                      </div>
+                       <p class="small mt-3 text-muted">L'implementazione di queste azioni consentirebbe di migliorare significativamente la generazione di cassa operativa, ottimizzare il capitale circolante e ridurre l'indebitamento finanziario. Il piano permetterebbe di liberare oltre €700.000 di risorse finanziarie attraverso l'ottimizzazione del capitale circolante, con un impatto positivo stimato sull'utile netto di €40.000-60.000 annui e una riduzione degli oneri finanziari di €20.000-30.000 annui.</p>
+                  </div>
+             </div>
+
+            <div class="card summary-card mb-4 report-section">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-check-circle text-primary me-2"></i>Conclusioni Analisi Economica e Benchmark (AZIENDA TIPO SPA)</h5>
+                     <p>AZIENDA TIPO SPA presenta un <strong>profilo economico-finanziario complessivamente positivo</strong>, caratterizzato da una crescita decisamente superiore alla media del settore (+13,28% vs contrazione del mercato) e da una redditività operativa soddisfacente (ROI 9,66%, ROS 4,8%).</p>
+                     <p>Le <strong>principali criticità</strong> riguardano: (1) la gestione del capitale circolante, con un ciclo di 111 giorni superiore ai benchmark di settore, (2) la ridotta generazione di cash flow operativo (2,1% sui ricavi), significativamente inferiore ai parametri di settore, (3) l'incremento degli oneri finanziari (+82,12%) con impatto significativo sulla redditività netta, (4) un rapporto PFN/EBITDA (2,79) superiore ai benchmark ottimali.</p>
+                     <p>Le <strong>azioni prioritarie</strong> devono concentrarsi sull'ottimizzazione del capitale circolante attraverso una gestione più efficace dei crediti commerciali, sull'elaborazione di un piano di deleveraging progressivo per migliorare il rapporto PFN/EBITDA, sulla rinegoziazione delle condizioni di finanziamento per ridurre l'impatto degli oneri finanziari, e sull'ottimizzazione della pianificazione finanziaria per migliorare la generazione di cassa operativa. L'eccellente posizionamento competitivo e la capacità di crescita in un contesto settoriale sfidante rappresentano solide basi per implementare queste azioni di miglioramento.</p>
+                </div>
+            </div>
+
+
+            <!-- ================================================================ -->
+            <!-- FINE CONTENUTO SPECIFICO PARTE 2 -->
+            <!-- ================================================================ -->
+
+        </div> <!-- /dashboard-container -->
+
+        <!-- Footer Standard V2 (Nessuna modifica necessaria) -->
+        <footer class="footer no-print"> <div class="container-fluid px-4"> <div class="row align-items-center"> <div class="col-md-6 text-center text-md-start mb-2 mb-md-0"> SCAN360 © <span id="currentYearFooterReport"></span> </div> <div class="col-md-6 text-center text-md-end"> Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a> <img src="../assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2"> </div> </div> </div> </footer>
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/charts_config.js"></script>
+    <script src="../js/report_init.js"></script>
+     <script>
+        document.getElementById('currentYearSidebar').textContent = new Date().getFullYear();
+        document.getElementById('currentYearFooterReport').textContent = new Date().getFullYear();
+
+         // Script aggiornamento badge IRP header (Updated for L IMPRENDITORE)
+         document.addEventListener('DOMContentLoaded', function() {
+             const irpScoreValue = 72.61; // Updated IRP Value from PARTE0_irp-report.md
+             const irpHeaderBadge = document.getElementById('irp-header-badge');
+             if(irpHeaderBadge) {
+                 let badgeClass = 'bg-warning text-dark';
+                 if (irpScoreValue >= 71) badgeClass = 'bg-success'; // Basso
+                 else if (irpScoreValue < 51) badgeClass = 'bg-danger'; // Alto
+                 irpHeaderBadge.className = `badge ${badgeClass} me-3`;
+                 irpHeaderBadge.textContent = `IRP: ${irpScoreValue.toFixed(1)}`;
+             }
+
+              // Ensure logout function is defined
+             if (typeof logout !== 'function') {
+                 window.logout = function() {
+                    console.log("Logout action triggered (placeholder)");
+                }
+             }
+             // Ensure print function is defined
+             if (typeof printDocument !== 'function') {
+                window.printDocument = function() {
+                    window.print();
+                }
+             }
+         });
+    </script>
+    <scan-chat data-bot-id="cb6b50b0-57d3-4fca-8b3e-b80091d8089f"></scan-chat>
+    <script src="../js/bundle.js"></script>
+</body>
+</html>

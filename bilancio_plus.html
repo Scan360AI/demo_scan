@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilancio Plus - Ottimizzazione - AZIENDA TIPO SRL | SCAN</title>
+    <!-- Librerie Esterne -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Custom -->
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+    <!-- Stili Incorporati -->
+    <link href="./css/bilancio_plus.css" rel="stylesheet">
+    <!-- Chart.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar Semplificata -->
+    <aside class="sidebar no-print">
+         <div class="sidebar-header">
+            <!-- Inserisci qui il logo se desiderato -->
+             <img src="assets/img/logo_scan.png" alt="FREM Logo" style="max-height: 40px;">
+            <h5>AZIENDA TIPO SRL</h5>
+        </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <!-- Link Home -->
+            <li class="nav-item"> <a class="nav-link" href="index.html"> <i class="fas fa-home fa-fw"></i> Torna alla Home </a> </li>
+            <li class="nav-title">Sezioni Bilancio Plus</li>
+            <!-- Ancore alle sezioni della pagina -->
+            <li class="nav-item"> <a class="nav-link" href="#summary"> <i class="fas fa-clipboard-list fa-fw"></i> Sintesi Attuale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#optimization-areas"> <i class="fas fa-search-plus fa-fw"></i> Aree Ottimizzazione </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#optimization-proposals"> <i class="fas fa-cogs fa-fw"></i> Ipotesi Ottimizzazione </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#impact-summary"> <i class="fas fa-chart-pie fa-fw"></i> Impatto Complessivo </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#final-thoughts"> <i class="fas fa-gavel fa-fw"></i> Considerazioni Finali </a> </li>
+            
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Analisi Finanziaria e Proposte di Ottimizzazione (Bilancio Plus)</h5>
+                <p class="mb-0">AZIENDA TIPO SRL | <span class="report-date">Dati al 12/2024</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <!-- Rimosso badge IRP -->
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> AZIENDA TIPO SRL </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">AZIENDA TIPO SRL</span></h1>
+            <p class="text-center mb-0">Analisi Finanziaria e Proposte di Ottimizzazione (Bilancio Plus) | <span class="report-date">Dati al 12/2024</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO BILANCIO PLUS - AZIENDA TIPO SRL (con grafici e colori) -->
+            <!-- ================================================================ -->
+
+             <h2 class="section-title" id="optimization-analysis-title"><i class="fas fa-magic me-2"></i>Analisi Finanziaria e Proposte di Ottimizzazione</h2>
+
+            <!-- Sezione 1: Premessa -->
+            <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">1. Premessa e ambito di analisi</h5></div>
+                 <div class="card-body small">
+                     <p>L'analisi si basa sui dati del bilancio 2024 di AZIENDA TIPO SRL, operante nel settore "Commercio all'ingrosso di altri materiali da costruzione" (ATECO 46.73.29). L'azienda, attiva dal 2012, si configura come una piccola impresa con 14 dipendenti e un fatturato di €7.471.433. Presenta una crescita dei ricavi (+13,28%) con un buon miglioramento della marginalità operativa (EBITDA 8,04%). L'azienda mantiene un buon equilibrio patrimoniale e una crescita sostenuta.</p>
+                 </div>
+            </div>
+
+             <!-- Sezione 2: Sintesi Situazione Attuale -->
+             <div class="card mb-4 report-section" id="summary">
+                 <div class="card-header"><h5 class="mb-0">2. Sintesi della Situazione Attuale</h5></div>
+                 <div class="card-body small">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="card-title-small">2.1 Profilo Economico</h6>
+                            <ul class="list-styled">
+                                <li><strong>Ricavi:</strong> €7.471.433 (<span class="text-success">+13,28%</span> vs periodo precedente)</li>
+                                <li><strong>EBITDA:</strong> €600.662 (8,04% sui Ricavi)</li>
+                                <li><strong>EBIT:</strong> €343.719 (4,60% sui Ricavi)</li>
+                                <li><strong>Utile netto:</strong> €321.084 (4,30% sui Ricavi)</li>
+                            </ul>
+                             <h6 class="card-title-small mt-3">2.2 Profilo Patrimoniale</h6>
+                            <ul class="list-styled">
+                                <li><strong>Patrimonio Netto:</strong> €1.883.410</li>
+                                <li><strong>PFN:</strong> €1.674.318</li>
+                                <li><strong>Liquidità:</strong> €407.313 (5,45% sui ricavi)</li>
+                                <li><strong>PFN/EBITDA:</strong> 2,79 (<span class="badge bg-warning">Adeguato</span>)</li>
+                                <li><strong>Leva (D/E):</strong> 1,11 (<span class="badge bg-warning">Adeguato</span>)</li>
+                            </ul>
+                        </div>
+                         <div class="col-md-6">
+                             <h6 class="card-title-small">2.3 Profilo Finanziario</h6>
+                            <ul class="list-styled">
+                                <li><strong>Cash Flow Operativo:</strong> €154.093 (2,06% sui Ricavi)</li>
+                                <li><strong>DSO:</strong> 145 giorni</li>
+                                <li><strong>DPO:</strong> 136 giorni</li>
+                                <li><strong>DIO:</strong> 102 giorni</li>
+                                <li><strong>CCC:</strong> 111 giorni (<span class="badge bg-danger">Elevato</span>)</li>
+                            </ul>
+                             <h6 class="card-title-small mt-3">2.4 Indicatori di Rischio e Rating</h6>
+                             <ul class="list-styled">
+                                <li><strong>Leanus Score:</strong> 3,97 ("3 - Discreto")</li>
+                                <li><strong>Z-Score di Altman:</strong> 3,42 (<span class="badge bg-success">Zona di Sicurezza</span>)</li>
+                                <li><strong>IRP (Indice di Rischio Ponderato):</strong> 72,61/100 (<span class="badge bg-warning">Rischio Moderato</span>)</li>
+                                <li><strong>DSCR:</strong> 0,78 (<span class="badge bg-danger">Insufficiente</span>)</li>
+                             </ul>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+             <!-- Sezione 3: Aree di Potenziale Ottimizzazione -->
+             <div class="card mb-4 report-section" id="optimization-areas">
+                 <div class="card-header"><h5 class="mb-0">3. Analisi delle Aree di Potenziale Ottimizzazione</h5></div>
+                 <div class="card-body small">
+                      <div class="row">
+                          <div class="col-md-4">
+                              <h6 class="card-title-small">3.1 Area Economica</h6>
+                               <ul class="list-styled">
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> EBITDA: €600.662 (8,04%)</li>
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> EBIT: €343.719 (4,60%)</li>
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> ROI: 8,44% (buono)</li>
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> ROE: 17,05% (buono)</li>
+                                   <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> Moltiplicatore costi fissi: 4,99 (elevato)</li>
+                               </ul>
+                          </div>
+                           <div class="col-md-4">
+                               <h6 class="card-title-small">3.2 Area Patrimoniale</h6>
+                                <ul class="list-styled">
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Attivo Fisso: €1.874.612 (49,1%)</li>
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Copertura Immob.: 1,65 (ottimo)</li>
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Patrimonio Netto: €1.883.410</li>
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Turnover: 2,10 (adeguato)</li>
+                                </ul>
+                           </div>
+                            <div class="col-md-4">
+                                <h6 class="card-title-small">3.3 Area Finanziaria</h6>
+                                 <ul class="list-styled">
+                                     <li><i class="fas fa-exclamation-triangle text-danger me-1"></i> CF Operativo: €154.093 (2,06%)</li>
+                                     <li><i class="fas fa-exclamation-triangle text-danger me-1"></i> Var. netta cassa: -€54.831</li>
+                                     <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> Liquidità: €407.313 (5,45%)</li>
+                                     <li><i class="fas fa-exclamation-triangle text-danger me-1"></i> Ciclo Circolante: 111 giorni</li>
+                                     <li><i class="fas fa-exclamation-triangle text-danger me-1"></i> DSCR: 0,78 (insufficiente)</li>
+                                 </ul>
+                            </div>
+                      </div>
+                 </div>
+            </div>
+
+             <!-- Sezione 4: Ipotesi di Ottimizzazione -->
+             <div class="card mb-4 report-section" id="optimization-proposals">
+                <div class="card-header"><h5 class="mb-0">4. Ipotesi di Ottimizzazione del Bilancio 2024</h5></div>
+                 <div class="card-body">
+                     <h6 class="card-title-small">4.1 Premessa Metodologica</h6>
+                     <p class="small">Le seguenti ipotesi sono formulate nel pieno rispetto della normativa e dei principi contabili vigenti, con l'obiettivo di migliorare la rappresentazione della realtà economica sottostante dell'azienda che opera nel settore del commercio all'ingrosso di materiali da costruzione, mantenendo una rappresentazione veritiera e corretta della situazione aziendale.</p>
+
+                     <h6 class="card-title-small mt-4">4.2 Tabella Miglioramenti Proposti</h6>
+                     <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                              <thead class="table-light">
+                                  <tr>
+                                      <th>Voce/Indice</th>
+                                      <th>Situazione Attuale (2024)</th>
+                                      <th>Azione Suggerita</th>
+                                      <th>Effetto Previsto</th>
+                                      <th>Impatto Quantitativo</th>
+                                      <th>Principio/Norma</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <tr>
+                                      <td><strong>Ottimizzazione EBITDA margin</strong></td>
+                                      <td>8,04% (€600.662)</td>
+                                      <td>Ottimizzazione mix prodotti e revisione pricing</td>
+                                      <td>Miglioramento redditività operativa</td>
+                                      <td class="text-end"><span class="text-success">+€75.000/+€150.000</span> (EBITDA 9-10%)</td>
+                                      <td>OIC 12, OIC 13</td>
+                                  </tr>
+                                  <tr>
+                                      <td><strong>Ottimizzazione Working Capital</strong></td>
+                                      <td>CCC: 111 giorni</td>
+                                      <td>Riduzione DSO, gestione DPO</td>
+                                      <td>Liberazione liquidità</td>
+                                      <td class="text-end"><span class="text-success">+€300.000/+€450.000</span> (liquidità operativa)</td>
+                                      <td>OIC 15, OIC 19</td>
+                                  </tr>
+                                  <tr>
+                                      <td><strong>Riequilibrio costi fissi/variabili</strong></td>
+                                      <td>Moltiplicatore: 4,99</td>
+                                      <td>Conversione parziale costi fissi in variabili</td>
+                                      <td>Miglioramento elasticità struttura costi</td>
+                                      <td class="text-end"><span class="text-success">Riduzione a 4,00-4,20</span></td>
+                                      <td>OIC 12, OIC 19</td>
+                                  </tr>
+                                   <tr>
+                                      <td><strong>Ottimizzazione fiscale</strong></td>
+                                      <td>Tax rate: 27,6%</td>
+                                      <td>Valutazione crediti d'imposta e ottimizzazione ACE</td>
+                                      <td>Razionalizzazione carico fiscale</td>
+                                      <td class="text-end"><span class="text-success">-€15.000/-€25.000</span> (oneri fiscali)</td>
+                                      <td>Normativa fiscale, OIC 25</td>
+                                  </tr>
+                                  <tr>
+                                      <td><strong>Ottimizzazione gestione scorte</strong></td>
+                                      <td>DIO: 102 giorni</td>
+                                      <td>Implementazione sistemi inventory management</td>
+                                      <td>Riduzione capitale immobilizzato</td>
+                                      <td class="text-end"><span class="text-success">+€200.000/+€300.000</span> (capitale liberato)</td>
+                                      <td>OIC 13, OIC 9</td>
+                                  </tr>
+                                   <tr>
+                                      <td><strong>Valorizzazione liquidità</strong></td>
+                                      <td>Liquidità: €407.313 (5,45%)</td>
+                                      <td>Implementazione strategia gestione tesoreria</td>
+                                      <td>Ottimizzazione rendimento liquidità</td>
+                                      <td class="text-end"><span class="text-success">+€10.000/+€15.000</span> (proventi finanziari)</td>
+                                      <td>OIC 14, OIC 20</td>
+                                  </tr>
+                              </tbody>
+                         </table>
+                     </div>
+
+                     <!-- Sezione Grafici Impatto INSERITA QUI -->
+                     <h6 class="card-title-small mt-5">5.0 Visualizzazione Impatto Ottimizzazioni</h6>
+                     <div class="row">
+                         <div class="col-lg-6 col-md-6 mb-3">
+                            <h6 class="text-center small">Grafico 5.1: EBITDA (€) - Prima vs Dopo</h6>
+                            <div class="chart-container"><canvas id="ebitdaChart"></canvas></div>
+                         </div>
+                         <div class="col-lg-6 col-md-6 mb-3">
+                            <h6 class="text-center small">Grafico 5.2: EBIT Margin (%) - Prima vs Dopo</h6>
+                            <div class="chart-container"><canvas id="ebitdaMarginChart"></canvas></div>
+                         </div>
+                         <div class="col-lg-6 col-md-6 mb-3">
+                            <h6 class="text-center small">Grafico 5.3: Cash Flow Operativo (€) - Prima vs Dopo</h6>
+                            <div class="chart-container"><canvas id="pfnEbitdaChart"></canvas></div>
+                         </div>
+                         <div class="col-lg-6 col-md-6 mb-3">
+                             <h6 class="text-center small">Grafico 5.4: ROE (%) - Prima vs Dopo</h6>
+                             <div class="chart-container"><canvas id="leanusScoreChart"></canvas></div>
+                         </div>
+                     </div>
+                     <!-- Fine Sezione Grafici -->
+
+                     <h6 class="card-title-small mt-4">4.3 Motivazioni dei Miglioramenti Proposti (Dettaglio)</h6>
+                      <div class="accordion small" id="motivationsAccordion">
+                          <!-- Ottimizzazione EBITDA margin -->
+                          <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv1"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv1" aria-expanded="false" aria-controls="collapseMotiv1">4.3.1 Miglioramento dell'EBITDA margin</button></h2>
+                              <div id="collapseMotiv1" class="accordion-collapse collapse" aria-labelledby="headingMotiv1" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> L'EBITDA margin dell'8,04% (€600.662) risulta adeguato ma con potenziale di miglioramento rispetto ai benchmark di settore, indicando opportunità di ottimizzazione della marginalità operativa lorda.<br><strong>Soluzione Proposta:</strong> Analisi e ottimizzazione del mix di prodotti con focus sui segmenti a maggiore marginalità, revisione della politica di pricing con implementazione di modelli dinamici, razionalizzazione dei costi di approvvigionamento attraverso accordi-quadro con i fornitori.<br><strong>Ratio/Logica:</strong> L'OIC 12 richiede una corretta rappresentazione dei costi per natura e destinazione. L'ottimizzazione del mix di prodotti e della struttura dei costi migliora la redditività operativa senza alterare la rappresentazione veritiera.<br><strong>Benefici Attesi:</strong> Incremento dell'EBITDA margin al 9-10% (+€75.000-€150.000), miglioramento della redditività complessiva e della capacità di autofinanziamento.<br><strong>Normativa Riferimento:</strong> OIC 12 sulla rilevazione dei costi e ricavi, OIC 13 sui costi di produzione.</div></div>
+                          </div>
+                          <!-- Ottimizzazione Working Capital -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv2" aria-expanded="false" aria-controls="collapseMotiv2">4.3.2 Ottimizzazione del Capitale Circolante</button></h2>
+                              <div id="collapseMotiv2" class="accordion-collapse collapse" aria-labelledby="headingMotiv2" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> Il ciclo del circolante di 111 giorni è caratterizzato da un DSO elevato (145 giorni) rispetto ai benchmark settoriali (66 giorni media nazionale), determinando un assorbimento di liquidità nel ciclo operativo e contribuendo alla variazione negativa di cassa (-€54.831).<br><strong>Soluzione Proposta:</strong> Implementazione di un sistema strutturato di credit management, revisione delle condizioni contrattuali con clienti (sconti per pagamenti anticipati, interessi di mora), adozione di strumenti di supply chain finance.<br><strong>Ratio/Logica:</strong> L'ottimizzazione del working capital è essenziale per liberare risorse finanziarie e migliorare la generazione di cassa operativa, riducendo l'assorbimento di liquidità nel ciclo operativo.<br><strong>Benefici Attesi:</strong> Riduzione del DSO di 20-30 giorni e liberazione di €300.000-450.000 di capitale circolante, miglioramento del cash flow operativo.<br><strong>Normativa Riferimento:</strong> OIC 15 sui crediti, OIC 19 sui debiti, best practice di gestione finanziaria.</div></div>
+                          </div>
+                           <!-- Riequilibrio costi fissi/variabili -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv3" aria-expanded="false" aria-controls="collapseMotiv3">4.3.3 Riequilibrio del rapporto costi fissi/variabili</button></h2>
+                              <div id="collapseMotiv3" class="accordion-collapse collapse" aria-labelledby="headingMotiv3" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> Il moltiplicatore dei costi fissi di 4,99 è superiore ai benchmark settoriali (3,07-4,06), indicando una struttura dei costi relativamente rigida che potrebbe limitare la capacità di adattamento a variazioni del volume d'affari.<br><strong>Soluzione Proposta:</strong> Conversione parziale dei costi fissi in variabili attraverso la revisione contrattuale del personale con introduzione di componenti variabili, outsourcing selettivo di funzioni non core, implementazione di sistemi di cost accounting avanzato.<br><strong>Ratio/Logica:</strong> Una struttura dei costi più flessibile migliora la resilienza aziendale e la capacità di adattamento alle fluttuazioni di mercato, senza alterare la rappresentazione veritiera e corretta del bilancio.<br><strong>Benefici Attesi:</strong> Riduzione del moltiplicatore a 4,00-4,20, miglioramento della flessibilità operativa e della redditività.<br><strong>Normativa Riferimento:</strong> OIC 12 sulla classificazione dei costi, OIC 19 sui debiti, principi di corretta gestione aziendale.</div></div>
+                          </div>
+                          <!-- Ottimizzazione fiscale -->
+                          <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv4" aria-expanded="false" aria-controls="collapseMotiv4">4.3.4 Ottimizzazione fiscale</button></h2>
+                              <div id="collapseMotiv4" class="accordion-collapse collapse" aria-labelledby="headingMotiv4" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> Il tax rate effettivo del 27,6% (€88.615 su €321.084 di utile) appare in linea con i valori standard ma presenta opportunità di ottimizzazione fiscale entro i limiti di legge.<br><strong>Soluzione Proposta:</strong> Valutazione dei crediti d'imposta disponibili per il settore, ottimizzazione dell'ACE (Aiuto alla Crescita Economica), pianificazione degli investimenti con agevolazioni fiscali.<br><strong>Ratio/Logica:</strong> La normativa fiscale prevede diverse agevolazioni e incentivi che, se correttamente applicati, consentono di ridurre legittimamente il carico fiscale, migliorando la redditività netta.<br><strong>Benefici Attesi:</strong> Riduzione degli oneri fiscali di €15.000-€25.000, miglioramento dell'utile netto e della capacità di autofinanziamento.<br><strong>Normativa Riferimento:</strong> Normativa fiscale vigente, OIC 25 sulle imposte sul reddito, principi di legittima pianificazione fiscale.</div></div>
+                          </div>
+                          <!-- Ottimizzazione gestione scorte -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv5" aria-expanded="false" aria-controls="collapseMotiv5">4.3.5 Ottimizzazione della gestione delle scorte</button></h2>
+                              <div id="collapseMotiv5" class="accordion-collapse collapse" aria-labelledby="headingMotiv5" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> I giorni di rotazione delle rimanenze (102 giorni) risultano elevati, determinando un immobilizzo di capitale che potrebbe essere ottimizzato per migliorare l'efficienza operativa e la generazione di cassa.<br><strong>Soluzione Proposta:</strong> Implementazione di sistemi di inventory management avanzati, revisione delle politiche di approvvigionamento, ottimizzazione dello stock con modelli predittivi della domanda.<br><strong>Ratio/Logica:</strong> Una gestione efficiente delle scorte consente di ridurre il capitale immobilizzato mantenendo adeguati livelli di servizio, migliorando la rotazione del capitale investito e la generazione di cassa.<br><strong>Benefici Attesi:</strong> Riduzione delle rimanenze del 15-20% con liberazione di €200.000-€300.000 di capitale, miglioramento del turnover e della redditività del capitale investito.<br><strong>Normativa Riferimento:</strong> OIC 13 sulle rimanenze, OIC 9 sull'impairment test, principi di corretta gestione aziendale.</div></div>
+                          </div>
+                          <!-- Valorizzazione liquidità -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv6" aria-expanded="false" aria-controls="collapseMotiv6">4.3.6 Valorizzazione della liquidità disponibile</button></h2>
+                              <div id="collapseMotiv6" class="accordion-collapse collapse" aria-labelledby="headingMotiv6" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> La liquidità di €407.313 (5,45% dei ricavi) appare inferiore ai benchmark settoriali (9,93-16,80%) e potenzialmente sottoutilizzata, con rendimenti limitati che non ottimizzano il valore per gli azionisti.<br><strong>Soluzione Proposta:</strong> Implementazione di una strategia di cash pooling, valutazione di investimenti finanziari a basso rischio, ottimizzazione della gestione dei flussi di tesoreria.<br><strong>Ratio/Logica:</strong> Una gestione efficiente della liquidità deve bilanciare le esigenze di sicurezza finanziaria con l'opportunità di generare rendimenti adeguati, massimizzando il valore per gli stakeholder.<br><strong>Benefici Attesi:</strong> Incremento dei proventi finanziari di €10.000-€15.000, miglioramento del ROE, ottimizzazione della struttura finanziaria.<br><strong>Normativa Riferimento:</strong> OIC 14 sulla disponibilità liquide, OIC 20 sui titoli di debito, principi di corretta gestione finanziaria.</div></div>
+                          </div>
+                      </div> <!-- Fine Accordion -->
+                 </div>
+            </div>
+
+             <!-- Sezione 6: Impatto Complessivo -->
+              <div class="card mb-4 report-section" id="impact-summary">
+                 <div class="card-header"><h5 class="mb-0">6. Impatto Complessivo delle Ottimizzazioni Proposte</h5></div>
+                 <div class="card-body small">
+                      <div class="row">
+                         <div class="col-md-4">
+                             <h6 class="card-title-small">6.1 Impatto Indici Economici</h6>
+                             <ul class="list-styled">
+                                 <li><strong>EBITDA:</strong> <span class="text-success">€675.000-€750.000</span> (da €600.662)</li>
+                                 <li><strong>EBITDA Margin:</strong> <span class="text-success">9,0-10,0%</span> (da 8,04%)</li>
+                                 <li><strong>EBIT:</strong> <span class="text-success">€410.000-€470.000</span> (da €343.719)</li>
+                                 <li><strong>EBIT Margin:</strong> <span class="text-success">5,5-6,3%</span> (da 4,60%)</li>
+                                 <li><strong>Utile Netto:</strong> <span class="text-success">€380.000-€420.000</span> (da €321.084)</li>
+                                 <li><strong>ROE:</strong> <span class="text-success">19,5-21,5%</span> (da 17,05%)</li>
+                             </ul>
+                         </div>
+                         <div class="col-md-4">
+                              <h6 class="card-title-small">6.2 Impatto Indici Patrimoniali/Finanziari</h6>
+                              <ul class="list-styled">
+                                 <li><strong>Cash Flow Operativo:</strong> <span class="text-success">€250.000-€300.000</span> (da €154.093)</li>
+                                 <li><strong>CF Operativo/Ricavi:</strong> <span class="text-success">3,3-4,0%</span> (da 2,06%)</li>
+                                 <li><strong>Liquidità:</strong> <span class="text-success">€550.000-€650.000</span> (da €407.313)</li>
+                                 <li><strong>Ciclo Circolante:</strong> <span class="text-success">80-90 gg</span> (da 111 gg)</li>
+                                 <li><strong>DSO:</strong> <span class="text-success">115-125 gg</span> (da 145 gg)</li>
+                                 <li><strong>DIO:</strong> <span class="text-success">80-85 gg</span> (da 102 gg)</li>
+                             </ul>
+                         </div>
+                          <div class="col-md-4">
+                              <h6 class="card-title-small">6.3 Impatto Rating/Rischio</h6>
+                               <ul class="list-styled">
+                                  <li><strong>Leanus Score:</strong> <span class="text-success">4,50-5,00</span> (da 3,97)</li>
+                                  <li><strong>Categoria:</strong> <span class="text-success">Miglioramento a "Buono"</span></li>
+                                  <li><strong>IRP:</strong> <span class="text-success">78,00-82,00</span> (da 72,61)</li>
+                                  <li><strong>DSCR:</strong> <span class="text-success">1,05-1,15</span> (da 0,78)</li>
+                                  <li><strong>PFN/EBITDA:</strong> <span class="text-success">2,00-2,30</span> (da 2,79)</li>
+                               </ul>
+                          </div>
+                      </div>
+                 </div>
+            </div>
+
+            <!-- Sezione 7: Conclusioni -->
+            <div class="card mb-4 report-section" id="final-thoughts">
+                 <div class="card-header"><h5 class="mb-0">7. Considerazioni Finali</h5></div>
+                 <div class="card-body small">
+                     <p>L'analisi condotta su AZIENDA TIPO SRL ha evidenziato un profilo aziendale caratterizzato da buona solidità patrimoniale, crescita significativa dei ricavi (+13,28%) e redditività (ROE 17,05%). Tuttavia, sono emerse alcune aree di miglioramento, in particolare nella gestione del capitale circolante, nell'insufficiente DSCR (0,78) e nell'elevato ciclo del circolante (111 giorni).</p>
+                     <p>Gli interventi suggeriti porteranno a un miglioramento complessivo del profilo economico-finanziario: l'EBITDA margin crescerà dal 8,04% al 9-10%, il cash flow operativo aumenterà sostanzialmente (da €154.093 a €250.000-€300.000) e il ciclo del circolante si ridurrà da 111 a 80-90 giorni. L'aspetto più rilevante riguarda l'ottimizzazione del capitale circolante, che libererà €300.000-€450.000 di liquidità operativa, e la gestione delle scorte, che libererà ulteriori €200.000-€300.000 di capitale.</p>
+                     <p>Si raccomanda di prioritizzare: 1) l'ottimizzazione immediata del working capital (massimo impatto sulla liquidità), 2) il miglioramento del DSCR attraverso la ristrutturazione finanziaria, 3) l'ottimizzazione della gestione delle scorte. L'implementazione completa del piano dovrebbe essere completata entro 3-6 mesi, con monitoraggio mensile del cash flow e trimestrale degli indicatori chiave di performance.</p>
+                 </div>
+            </div>
+
+
+            <!-- ================================================================ -->
+            <!-- FINE CONTENUTO BILANCIO PLUS -->
+            <!-- ================================================================ -->
+
+        </div> <!-- /dashboard-container -->
+
+ <!-- Footer Standard (per coerenza, ma nascosto in stampa) -->
+         <footer class="footer no-print">
+              <div class="container-fluid px-4"> <!-- Usa container-fluid per larghezza piena -->
+                  <div class="row">
+                      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                           <span id="currentYearFooter"></span>
+                      </div>
+                      <div class="col-md-6 text-center text-md-end">
+                          Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a>
+                          <img src="assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2" style="height: 20px; vertical-align: middle;">
+                      </div>
+                  </div>
+              </div>
+          </footer>
+
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js è già caricato nell'HEAD -->
+
+    <!-- ### START SCRIPT JS EMBEDDED ### -->
+    <script src="./js/bilancio_plus.js"></script>
+    <!-- ### END EMBEDDED JAVASCRIPT ### -->
+    <!-- ### Chatnode JAVASCRIPT ### -->
+<scan-chat data-bot-id="cb6b50b0-57d3-4fca-8b3e-b80091d8089f"></scan-chat>
+<script src="../js/bundle.js"></script>
+</body>
+</html>

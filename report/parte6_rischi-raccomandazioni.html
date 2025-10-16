@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Rischi e Raccomandazioni - AZIENDA TIPO SPA | SCAN V17 - No Charts</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+    <style>
+        /* Copia/Incolla stili V17 qui... (rimuovendo eventuali stili specifici per i grafici rimossi se non servono più) */
+         .timeline-irp { list-style: none; padding-left: 0; position: relative; }
+        .timeline-irp::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background-color: var(--secondary); }
+        .timeline-irp-item { position: relative; margin-bottom: 1.5rem; padding-left: 45px; }
+        .timeline-irp-badge { position: absolute; left: 0; top: 0; width: 38px; height: 38px; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.2); font-size: 0.75rem;}
+        .timeline-irp-badge.priority-high { background-color: var(--danger); }
+        .timeline-irp-badge.priority-medium { background-color: var(--warning); }
+        .timeline-irp-badge.priority-low { background-color: var(--success); }
+        .timeline-irp-content { background-color: var(--white); padding: 1rem; border-radius: 8px; border: 1px solid var(--card-border); box-shadow: var(--shadow); }
+        .timeline-irp-content h6 { color: var(--primary); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 1rem;}
+        .timeline-irp-content ul { margin-bottom: 0; padding-left: 1.2rem; font-size: 0.85rem; }
+        .kpi-target-table td, .kpi-target-table th { font-size: 0.8rem; padding: 0.4rem 0.5rem;}
+        .kpi-target-table .current-value { color: var(--text-secondary); font-style: italic; display: block; font-size: 0.75rem;}
+        .kpi-target-table .target-value { font-weight: bold; }
+         .kpi-target-table .value-ok { color: var(--success); }
+         .kpi-target-table .value-warn { color: var(--warning); }
+         .kpi-target-table .value-crit { color: var(--danger); }
+        .revision-section .list-group-item { background-color: transparent; border: none; padding: 0.5rem 0; display: flex; align-items: center; font-size: 0.9rem;}
+        .revision-section .list-group-item i { width: 20px; text-align: center; margin-right: 10px; color: var(--primary); }
+        .alerting-section .alert { padding: 0.75rem 1rem; margin-bottom: 0.5rem; font-size: 0.85rem; display: flex; align-items: center;}
+        .alerting-section .alert i { margin-right: 8px; }
+        .alert.alert-liquidita, .alert.alert-circolante { border-left: 4px solid var(--danger) !important; background-color: #f8d7da !important;}
+        .alert.alert-covenant, .alert.alert-be, .alert.alert-costi { border-left: 4px solid var(--warning) !important; background-color: #fff3cd !important;}
+         .accordion-button i { margin-right: 10px; }
+         #headingCirc button i { color: var(--danger); }
+         #headingFin button i { color: var(--warning); }
+         #headingOp button i { color: var(--warning); }
+          :root {
+            --primary: #191970; --secondary: #4a69bd; --success: #4CAF50;
+            --warning: #FFC107; --danger: #F44336; --info: #0dcaf0;
+            --light: #f8f9fa; --dark: #343a40; --white: #ffffff;
+            --text-primary: #212529; --text-secondary: #6c757d;
+            --card-bg: var(--white); --card-border: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        html, body { height: 100%; overflow-x: hidden; font-family: 'Titillium Web', sans-serif; background-color: #f4f8fb; }
+        body { display: flex; }
+        .sidebar { width: 250px; background-color: var(--primary); color: #e0e0e0; position: fixed; top: 0; bottom: 0; left: 0; z-index: 1031; display: flex; flex-direction: column; box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1); transition: width 0.3s ease; overflow-y: auto; }
+        .main-wrapper { margin-left: 250px; width: calc(100% - 250px); display: flex; flex-direction: column; min-height: 100vh; position: relative; padding-top: 70px; }
+        .dashboard-header { background-color: var(--white); padding: 15px 30px; border-bottom: 1px solid var(--card-border); box-shadow: 0 2px 5px rgba(0,0,0,0.05); min-height: 70px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 250px; right: 0; z-index: 1030; }
+        .dashboard-container { padding: 30px; flex-grow: 1; width: 100%; }
+        .footer { background-color: var(--primary); color: rgba(255, 255, 255, 0.7); padding: 15px 30px; font-size: 0.85rem; margin-top: auto; flex-shrink: 0; width: 100%; }
+        .footer img { max-height: 20px; width: auto; filter: brightness(0) invert(1); opacity: 0.8; vertical-align: middle;}
+        .sidebar-header { padding: 10px 20px; margin-bottom: 20px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .sidebar-header img { max-height: 40px; } .sidebar-header h5 { color: var(--white); margin-top: 10px; font-size: 1.1rem; font-weight: 600; }
+        .sidebar-nav { list-style: none; padding: 0; } .sidebar-nav .nav-item { margin: 0; }
+        .sidebar-nav .nav-link { color: #e0e0e0; padding: 12px 20px; display: flex; align-items: center; font-size: 0.95rem; font-weight: 500; border-left: 4px solid transparent; transition: all 0.2s ease; }
+        .sidebar-nav .nav-link:hover { background-color: rgba(255, 255, 255, 0.05); color: var(--white); border-left-color: var(--warning); }
+        .sidebar-nav .nav-link.active { background-color: rgba(255, 255, 255, 0.1); color: var(--white); font-weight: 600; border-left-color: var(--white); }
+        .sidebar-nav .nav-link i { margin-right: 15px; width: 20px; text-align: center; font-size: 1rem; }
+        .sidebar-nav .nav-title { padding: 10px 20px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 15px; }
+        .sidebar-footer { margin-top: auto; padding: 15px 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; text-align: left; }
+        .section-title { color: var(--primary); font-weight: 600; margin-top: 2.5rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--secondary); font-size: 1.75rem; display: flex; align-items: center; } .section-title i { margin-right: 10px; }
+        .dashboard-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); transition: all 0.3s ease; height: 100%; }
+        .dashboard-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.1); transform: translateY(-3px); }
+        .card-title-small { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .table { border: 1px solid var(--card-border); margin-bottom: 1rem; } .table thead th { background-color: var(--light); color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--primary); font-size: 0.9rem; white-space: nowrap; } .table-hover tbody tr:hover { background-color: #eef2f7; } .table td, .table th { vertical-align: middle; padding: 0.6rem 0.75rem; font-size: 0.9rem;} .value-highlight { font-weight: 600; color: var(--primary); } .text-end { text-align: right !important;} .text-success { color: var(--success) !important; } .text-danger { color: var(--danger) !important; } .text-warning { color: var(--warning) !important; } .text-secondary { color: var(--text-secondary) !important; }
+        .alert-box { padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid; } .alert-box h5 { margin-bottom: 10px; font-size: 1.1rem; font-weight: 600;} .alert-box ul { padding-left: 20px; margin-bottom: 0; font-size: 0.9rem;} .alert-box.alert-success { background-color: #d1e7dd; border-color: #a3cfbb; color: #0a3622; } .alert-box.alert-warning { background-color: #fff3cd; border-color: #ffda6a; color: #664d03; } .alert-box.alert-danger { background-color: #f8d7da; border-color: #f1aeb5; color: #58151c; } .alert-box.alert-info { background-color: #cff4fc; border-color: #9eeaf9; color: #055160; }
+        .status-badge { font-size: .75em; font-weight: 700; line-height: 1; padding: .35em .65em; border-radius: .375rem; color: white; display: inline-block; } .status-badge.bg-success { background-color: var(--success) !important; } .status-badge.bg-warning { background-color: var(--warning) !important; color: var(--dark) !important;} .status-badge.bg-danger { background-color: var(--danger) !important; } .status-badge.bg-info { background-color: var(--info) !important; color: var(--dark) !important;}
+        .chart-container { height: 300px; margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 8px; border: 1px solid var(--card-border); box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: relative; }
+        .icon-circle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; color: white; margin-right: 12px; font-size: 0.9rem; flex-shrink: 0; }
+        .bg-icon-success { background-color: var(--success); } .bg-icon-warning { background-color: var(--warning); } .bg-icon-danger { background-color: var(--danger); } .bg-icon-info { background-color: #4f6d7a; } .bg-icon-primary { background-color: var(--primary); } .bg-icon-secondary { background-color: var(--secondary); }
+        .action-table td:nth-child(1) { width: 30%; white-space: nowrap; } .action-table td:nth-child(2) { width: 40%; } .action-table td:nth-child(3) { width: 20%; } .action-table td:nth-child(4) { width: 10%; text-align: center;}
+         @media (max-width: 991.98px) { .sidebar { width: 0; border: none; box-shadow: none;} .main-wrapper { margin-left: 0; width: 100%; padding-top: 56px; } .dashboard-header { left: 0; width: 100%; min-height: 56px; padding: 5px 15px;} .header-title h5 { font-size: 1rem;} .header-title p { font-size: 0.75rem;} .dashboard-container { padding: 15px;} .footer { padding: 10px 15px;} }
+         @media print { body { display: block; } .main-wrapper { margin-left: 0; width: 100%; padding-top: 0; } .no-print { display: none !important; } .report-section { page-break-inside: avoid; } }
+    </style>
+    <!-- Chart.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+
+     <!-- Sidebar -->
+    <aside class="sidebar no-print">
+        <div class="sidebar-header"> <img src="../assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;"> <h5>AZIENDA TIPO SPA</h5> </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <li class="nav-item"> <a class="nav-link" href="../dashboard_v2.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard </a> </li>
+            <li class="nav-title">Analisi Dettagliata</li>
+            <li class="nav-item"> <a class="nav-link" href="parte1_sintesi.html"> <i class="fas fa-file-alt fa-fw"></i> Sintesi e Profilo </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte2_economico.html"> <i class="fas fa-balance-scale fa-fw"></i> Analisi Economica </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte3_patrimoniale.html"> <i class="fas fa-landmark fa-fw"></i> Analisi Patrimoniale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte4_bancabilita.html"> <i class="fas fa-university fa-fw"></i> Bancabilità </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte5_circolante_flussi.html"> <i class="fas fa-sync-alt fa-fw"></i> Circolante e Flussi </a> </li>
+            <li class="nav-item"> <a class="nav-link active" href="parte6_rischi-raccomandazioni.html"> <i class="fas fa-exclamation-triangle fa-fw"></i> Rischi e Azioni </a> </li>
+            <li class="nav-title">Approfondimenti</li>
+            <li class="nav-item"> <a class="nav-link" href="irp_dettaglio.html"> <i class="fas fa-shield-alt fa-fw"></i> Dettaglio IRP </a> </li>
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Report Dettagliato: Analisi Rischi e Raccomandazioni</h5>
+                <p class="mb-0">AZIENDA TIPO SPA | <span class="report-date">3 Ottobre 2025</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <span id="irp-header-badge" class="badge me-3"></span>
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> AZIENDA TIPO SPA </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">AZIENDA TIPO SPA</span></h1>
+            <p class="text-center mb-0">Report Dettagliato: Analisi Rischi e Raccomandazioni | <span class="report-date">3 Ottobre 2025</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO SPECIFICO PARTE 6 - V16 - Updated for L IMPRENDITORE S.R.L. - NO CHARTS -->
+            <!-- ================================================================ -->
+
+             <h2 class="section-title" id="risk-analysis"><i class="fas fa-exclamation-triangle me-2"></i>6. ANALISI DEI RISCHI</h2>
+
+            <!-- Sezioni 6.1 a 6.5 presentate in card standard -->
+            <div class="card mb-4 report-section">
+                <div class="card-header card-header-primary"><h5 class="mb-0">6.1 Indicatori di Rischio</h5></div>
+                <div class="card-body">
+                    <p>L'analisi dei principali indicatori di rischio di AZIENDA TIPO SPA evidenzia un profilo caratterizzato da significativi punti di forza ma anche da elementi di criticità che richiedono attenzione:</p>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped table-hover" id="table_6_1_1">
+                           <thead class="table-light"><tr><th>Indicatore</th><th class="text-end">12/2022</th><th class="text-end">12/2023</th><th class="text-end">12/2024</th><th>Trend</th><th>Valutazione</th></tr></thead>
+                           <tbody>
+                               <tr><td>Variazione Ricavi</td><td class="text-end">35,79%</td><td class="text-end">-8,20%</td><td class="text-end">13,28%</td><td>↑↓↑</td><td class="text-warning">Crescita significativa ma volatilità elevata</td></tr>
+                               <tr><td>EBITDA Margin</td><td class="text-end">6,1%</td><td class="text-end">6,3%</td><td class="text-end">8,04%</td><td>↑</td><td class="text-success">Redditività operativa in miglioramento</td></tr>
+                               <tr><td>PFN/EBITDA</td><td class="text-end">3,51</td><td class="text-end">4,75</td><td class="text-end">2,79</td><td>↓↑↓</td><td class="text-warning">Sostenibilità del debito migliorata nell'ultimo periodo</td></tr>
+                               <tr><td>Leva Finanziaria (D/E)</td><td class="text-end">1,63</td><td class="text-end">1,56</td><td class="text-end">1,11</td><td>↓</td><td class="text-warning">Struttura patrimoniale in consolidamento</td></tr>
+                               <tr><td>Liquidità/Ricavi</td><td class="text-end">4,4%</td><td class="text-end">7,0%</td><td class="text-end">5,45%</td><td>↑↓</td><td class="text-warning">Liquidità sufficiente ma sotto la media di settore (14,36%)</td></tr>
+                               <tr><td>Cash Flow Operativo/Ricavi</td><td class="text-end">3,0%</td><td class="text-end">10,7%</td><td class="text-end">2,06%</td><td>↑↓</td><td class="text-danger">Generazione di cassa in forte contrazione</td></tr>
+                               <tr><td>Equilibrio del circolante (giorni)</td><td class="text-end">102</td><td class="text-end">112</td><td class="text-end">111</td><td>↑→</td><td class="text-warning">Significativo squilibrio nel ciclo monetario</td></tr>
+                               <tr><td>DSO (giorni crediti clienti)</td><td class="text-end">140</td><td class="text-end">148</td><td class="text-end">145</td><td>↑↓</td><td class="text-danger">Tempi di incasso criticamente elevati</td></tr>
+                               <tr><td>DPO (giorni debiti fornitori)</td><td class="text-end">127</td><td class="text-end">142</td><td class="text-end">136</td><td>↑↓</td><td class="text-warning">Tempi di pagamento nella media settoriale</td></tr>
+                               <tr><td>DIO (giorni magazzino)</td><td class="text-end">89</td><td class="text-end">106</td><td class="text-end">102</td><td>↑↓</td><td class="text-warning">Rotazione del magazzino nella media settoriale</td></tr>
+                           </tbody>
+                        </table>
+                    </div>
+                    <p class="small mt-3">Si evidenzia una performance caratterizzata da forte crescita del fatturato (+13,28% nell'ultimo anno) con un EBITDA margin in miglioramento (8,04%), ma emergono criticità rilevanti nella gestione del capitale circolante. In particolare, i tempi di incasso dai clienti (145 giorni) risultano significativamente superiori alla media settoriale (89 giorni), determinando un ciclo del circolante di 111 giorni che, pur inferiore alla media del cluster di riferimento (146 giorni), assorbe rilevanti risorse finanziarie. Particolarmente preoccupante risulta il Cash Flow Operativo/Ricavi (2,06%), ampiamente insufficiente rispetto ai benchmark di settore e indicativo di potenziali tensioni nella capacità di autofinanziamento.</p>
+                </div>
+            </div>
+
+             <div class="card mb-4 report-section">
+                <div class="card-header card-header-secondary"><h5 class="mb-0">6.2 Z-Score e Rating</h5></div>
+                 <div class="card-body">
+                     <!-- Rimossa row, la tabella occupa tutta la larghezza -->
+                     <div class="small">
+                         <h6>Tabella 6.2.1: Z-Score e rating</h6>
+                         <div class="table-responsive">
+                             <table class="table table-sm table-striped">
+                                 <thead class="table-light"><tr><th>Indicatore</th><th class="text-end">Valore</th><th>Interpretazione</th></tr></thead>
+                                 <tbody>
+                                     <tr><td>Z-Score di Altman</td><td class="text-end value-highlight">3,42</td><td><span class="badge bg-success">Zona sicura (bassa probabilità di default)</span></td></tr>
+                                     <tr><td>Probabilità di Default (MCC)</td><td class="text-end value-highlight">1,61%</td><td><span class="badge bg-success">Rischio contenuto</span></td></tr>
+                                     <tr><td>Classe di Valutazione</td><td class="text-end value-highlight">FASCIA "3"</td><td><span class="badge bg-success">Rating medio-alto nel sistema MCC</span></td></tr>
+                                     <tr><td>Leanus Score</td><td class="text-end value-highlight">3,97</td><td><span class="badge bg-warning text-dark">"Discreto" (migliorato rispetto ai periodi precedenti)</span></td></tr>
+                                     <tr><td>IRP (Indice di Rischio Ponderato)</td><td class="text-end value-highlight">72,61</td><td><span class="badge bg-warning text-dark">Classe di rischio "MODERATO" (Categoria B)</span></td></tr>
+                                 </tbody>
+                             </table>
+                         </div>
+                         <hr>
+                         <h6>Interpretazione</h6>
+                         <p>L'analisi evidenzia un profilo di rischio complessivamente moderato, con uno Z-Score di Altman pari a 3,42, posizionato nella "zona sicura" che indica una probabilità di default contenuta (<5% a 24 mesi). Il Leanus Score "Discreto" (3,97) conferma un miglioramento rispetto al periodo precedente, quando l'azienda era classificata come "Critico" (4), mentre l'IRP (Indice di Rischio Ponderato) pari a 72,61 colloca l'azienda in categoria B con rischio moderato, indicando una situazione finanziaria e operativa complessivamente stabile ma con specifiche aree di attenzione.</p>
+                         <p>In particolare, la composizione dell'IRP evidenzia eccellenti punteggi per la Copertura dell'Attivo Fisso (score 100) e per il rapporto PFN/EBITDA (score 80), mentre risulta particolarmente critico il DSCR (Debt Service Coverage Ratio) con un valore di 0,78 (score 10), segnalando che il flusso di cassa operativo non è sufficiente a coprire gli impegni di rimborso del debito, con conseguente potenziale tensione di liquidità.</p>
+                     </div>
+                 </div>
+             </div>
+
+            <div class="card mb-4 report-section">
+                 <div class="card-header card-header-primary"><h5 class="mb-0">6.3 Red Flags e Segnali d'Allarme</h5></div>
+                  <div class="card-body">
+                      <h6>Tabella 6.3.1: Principali Red Flags identificate</h6>
+                      <div class="table-responsive">
+                          <table class="table table-sm table-hover small">
+                             <thead class="table-light"><tr><th>Area</th><th>Segnale di allarme</th><th>Valore/Trend</th><th>Rischio potenziale</th></tr></thead>
+                              <tbody>
+                                  <tr><td>Cash Flow</td><td>Cash Flow Operativo/Ricavi insufficiente</td><td>2,06% (vs 14,36% settore)</td><td>Capacità di autofinanziamento gravemente compromessa</td></tr>
+                                  <tr><td>DSCR</td><td>Debt Service Coverage Ratio critico</td><td>0,78 (<1,0)</td><td>Incapacità di sostenere il servizio del debito con la generazione di cassa</td></tr>
+                                  <tr><td>Capitale Circolante</td><td>Tempi di incasso criticamente elevati</td><td>145 giorni (vs 89 settore)</td><td>Assorbimento strutturale di liquidità nel ciclo operativo</td></tr>
+                                  <tr><td>Liquidità</td><td>Liquidità/Ricavi sotto benchmark</td><td>5,45% (vs 14,36% settore)</td><td>Riserve liquide insufficienti per fronteggiare stress finanziari</td></tr>
+                                  <tr><td>Variazione Ricavi</td><td>Alta volatilità (+35,79%, -8,20%, +13,28%)</td><td>σ = 22,3%</td><td>Instabilità del modello di business con pianificazione complessa</td></tr>
+                                  <tr><td>Trend Cash Flow</td><td>Deterioramento Cash Flow/Ricavi</td><td>Da 10,7% a 2,06%</td><td>Erosione progressiva della capacità di generazione di liquidità</td></tr>
+                                  <tr><td>Stress Test</td><td>Superati solo 3/5 test</td><td>Vedi sezione 6.6</td><td>Vulnerabilità a scenari avversi, in particolare su crediti e debiti</td></tr>
+                                  <tr><td>Crediti Commerciali</td><td>Complessiva criticità gestione crediti</td><td>>120 giorni in tutti i periodi</td><td>Potenziale deterioramento qualitativo del portafoglio crediti</td></tr>
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">6.4 Analisi di Potenziali Manipolazioni Contabili</h5></div>
+                 <div class="card-body small">
+                     <p>Sulla base del framework Kitzanos, sono stati analizzati i potenziali indicatori di manipolazioni contabili:</p>
+                     <h6>Tabella 6.4.1: Indicatori di potenziali manipolazioni contabili</h6>
+                     <table class="table table-sm">
+                         <thead class="table-light"><tr><th>Test</th><th>Indicatori</th><th>Valutazione</th><th>Note</th></tr></thead>
+                          <tbody>
+                              <tr><td>Sales Profitability</td><td>- Fatturato: +13,28%<br>- EBITDA: +45,08%<br>- Δ EBITDA > Δ Fatturato (+31,8 pp)</td><td class="text-left">⚠️ Potenziale anomalia</td><td>Divaricazione significativa tra crescita ricavi ed EBITDA</td></tr>
+                              <tr><td>Tax Effect</td><td>- Oneri finanziari: 98.500 €<br>- Posizione Tributaria Netta: -137.626 €<br>- PTN negativa in aumento</td><td class="text-left">✓ Coerente</td><td>Crediti tributari proporzionati all'attività</td></tr>
+                              <tr><td>Capitalism Test</td><td>- Investimenti: N/D<br>- Ammortamenti: 241.943 €<br>- Cash Flow Operativo: 154.093 €</td><td class="text-left">✓ Coerente</td><td>Cash flow operativo sufficiente a coprire ammortamenti</td></tr>
+                              <tr><td>Cash Flow Consistency</td><td>- Utile: 321.084 €<br>- Cash flow: 154.093 €<br>- Ratio CF/Utile: 0,48</td><td class="text-left">⚠️ Attenzione</td><td>Bassa conversion rate da utile a cash flow</td></tr>
+                          </tbody>
+                     </table>
+                     <p><strong>Considerazioni:</strong> L'analisi evidenzia due potenziali anomalie: 1) La divaricazione tra crescita dei ricavi (+13,28%) e dell'EBITDA (+45,08%) risulta significativa e merita approfondimento, benché potenzialmente spiegabile con effetti di leva operativa o modifiche nel mix di prodotti/servizi. 2) Il basso ratio Cash Flow/Utile (0,48) suggerisce un'inefficiente conversione dei profitti in flussi di cassa, potenzialmente correlata alla criticità nella gestione del capitale circolante e dei tempi di incasso. Non si rilevano tuttavia evidenze concrete di manipolazioni contabili, ma si raccomanda un monitoraggio continuativo degli indicatori segnalati.</p>
+                 </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">6.5 Analisi di Sensitività</h5></div>
+                 <div class="card-body">
+                     <!-- Rimossa row, la tabella occupa tutta la larghezza -->
+                     <div class="small">
+                         <h6>Tabella 6.5.1: Analisi di sensitività</h6>
+                         <div class="table-responsive">
+                              <table class="table table-sm table-striped">
+                                 <thead class="table-light"><tr><th>Parametro</th><th>Valore critico</th><th>Interpretazione</th></tr></thead>
+                                 <tbody>
+                                     <tr><td>Variazione Ricavi che azzera l'EBIT</td><td class="">-22,96%</td><td class="text-success">Buona resilienza a cali di fatturato</td></tr>
+                                     <tr><td>Variazione Costi Fissi che azzera l'EBIT</td><td class="">+38,35%</td><td class="text-success">Elevata capacità di assorbire aumenti di costi fissi</td></tr>
+                                     <tr><td>Variazione Crediti Clienti che azzera la Liquidità</td><td class="">+20 gg</td><td class="text-danger">Critica vulnerabilità a ritardi negli incassi</td></tr>
+                                     <tr><td>Variazione Rimanenze che annulla il Patrimonio Netto</td><td class="">-131 gg</td><td class="text-success">Elevata solidità patrimoniale</td></tr>
+                                     <tr><td>Variazione Debiti Fornitori che azzera la Liquidità</td><td class="">-22 gg</td><td class="text-danger">Elevata sensibilità all'accorciamento dei termini di pagamento</td></tr>
+                                 </tbody>
+                              </table>
+                         </div>
+                         <p class="alert alert-warning small mt-3 p-2 mb-0"><i class="fas fa-exclamation-triangle me-1"></i>L'interpretazione dei risultati evidenzia un profilo di resilienza asimmetrico: solida capacità di assorbire cali di fatturato (-22,96%) e incrementi di costi fissi (+38,35%), ma critica vulnerabilità a variazioni nel capitale circolante, in particolare: un incremento di soli 20 giorni nei tempi di incasso clienti esaurirebbe la liquidità disponibile e una riduzione di 22 giorni nei termini di pagamento fornitori azzererebbe la liquidità. Questa asimmetria conferma che, nonostante la buona redditività operativa e solidità patrimoniale, la gestione finanziaria e del capitale circolante rappresenta l'area di maggiore vulnerabilità aziendale.</p>
+                     </div>
+                 </div>
+            </div>
+
+             <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">6.6 Risultati Stress Test</h5></div>
+                 <div class="card-body">
+                    <h6>Tabella 6.6.1: Risultati Stress Test</h6>
+                    <div class="table-responsive small">
+                        <table class="table table-sm table-hover">
+                            <thead class="table-light"><tr><th>Stress Test</th><th>Superato</th><th>Valore critico</th><th>Valore attuale</th><th>Margine di sicurezza</th></tr></thead>
+                            <tbody>
+                                <tr><td>Variazione Ricavi</td><td class="text-success">✓</td><td>-22,96%</td><td>+13,28%</td><td>36,24%</td></tr>
+                                <tr><td>Variazione Costi Fissi</td><td class="text-success">✓</td><td>+38,35%</td><td>N/A</td><td>38,35%</td></tr>
+                                <tr><td>Variazione Crediti</td><td class="text-success">✓</td><td>+20 gg</td><td>145 gg</td><td>20 gg</td></tr>
+                                <tr><td>Variazione Rimanenze</td><td class="text-success">✓</td><td>-131 gg</td><td>102 gg</td><td>131 gg</td></tr>
+                                <tr><td>Variazione Debiti</td><td class="text-danger">✗</td><td>-22 gg</td><td>136 gg</td><td>Solo 22 gg di margine</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                     <p class="small mt-3 mb-1">Lo stress test evidenzia: superamento di 3 test su 5, con migliore resilienza rispetto al 2023 (2/5), ampio margine di sicurezza rispetto a variazioni negative dei ricavi e incrementi dei costi fissi, criticità significativa nella gestione dei debiti e in parte dei crediti commerciali, anomalia strutturale relativa ai crediti clienti >120 giorni (persistente in tutti i periodi analizzati), anomalia strutturale relativa ai debiti fornitori >120 giorni (persistente in tutti i periodi analizzati). Tale configurazione conferma che, pur in presenza di una solida struttura economico-patrimoniale, la gestione finanziaria del capitale circolante rappresenta l'area di maggiore vulnerabilità aziendale, con potenziale impatto sulla sostenibilità prospettica.</p>
+                 </div>
+             </div>
+
+
+             <h2 class="section-title mt-5" id="recommendations"><i class="fas fa-lightbulb me-2"></i>7. RACCOMANDAZIONI</h2>
+
+            <!-- 7.1 Piano d'Azione Operativo -->
+            <div class="card mb-4 report-section">
+                 <div class="card-header card-header-primary"><h5 class="mb-0">7.1 Piano d'Azione e Raccomandazioni Operative</h5></div>
+                  <div class="card-body">
+                     <p>In base all'analisi svolta, si raccomandano le seguenti azioni prioritarie:</p>
+                     <h6>Tabella 7.1.1: Piano d'azione e raccomandazioni operative</h6>
+                     <div class="table-responsive small">
+                         <table class="table table-sm table-hover action-table" id="table_7_1_1">
+                             <thead class="table-light"><tr><th>Area</th><th>Situazione Attuale</th><th>Azione Raccomandata</th><th>Effetti Previsti</th><th>Priorità</th></tr></thead>
+                             <tbody>
+                                 <tr><td><i class="fas fa-coins me-1"></i> Gestione crediti commerciali</td><td>145 giorni</td><td>Implementare sistema di credit scoring con trigger automatici e incentivi progressivi per pagamenti anticipati</td><td>Riduzione DSO a 100 giorni<br>(≈ +271.000 €)</td><td><span class="status-badge bg-danger">CRITICA</span></td></tr>
+                                 <tr><td><i class="fas fa-file-invoice me-1"></i> DSCR</td><td>0,78</td><td>Rimodulazione scadenze debiti finanziari con allungamento duration e riduzione servizio annuo</td><td>DSCR target >1,15</td><td><span class="status-badge bg-danger">CRITICA</span></td></tr>
+                                 <tr><td><i class="fas fa-hand-holding-usd me-1"></i> Cash Flow Operativo</td><td>2,06% ricavi</td><td>Implementazione ZBB (Zero-Based Budgeting) con focus su ottimizzazione costi operativi</td><td>Incremento al 5-7% ricavi<br>(≈ +220-370.000 €)</td><td><span class="status-badge bg-danger">ALTA</span></td></tr>
+                                 <tr><td><i class="fas fa-percentage me-1"></i> Ciclo del circolante</td><td>111 giorni</td><td>Rinegoziazione termini pagamento fornitori strategici con possibile SCF (Supply Chain Finance)</td><td>Miglioramento ciclo monetario a 90 giorni<br>(≈ +126.000 €)</td><td><span class="status-badge bg-danger">ALTA</span></td></tr>
+                                 <tr><td><i class="fas fa-boxes me-1"></i> Gestione magazzino</td><td>102 giorni</td><td>Introduzione sistema Min-Max inventory con analisi ABC e ottimizzazione scorte</td><td>Riduzione a 85 giorni<br>(≈ +102.000 €)</td><td><span class="status-badge bg-warning text-dark">MEDIA</span></td></tr>
+                                 <tr><td><i class="fas fa-calculator me-1"></i> Volatilità ricavi</td><td>σ=22,3%</td><td>Sviluppo business linee con ricavi ricorrenti e implementazione contratti quadro pluriennali</td><td>Riduzione volatilità al 12-15% e miglioramento previsionale</td><td><span class="status-badge bg-warning text-dark">MEDIA</span></td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                  </div>
+            </div>
+
+            <!-- 7.3 Piano d'Azione per Timeframe -->
+              <div class="card mb-4 report-section">
+                   <div class="card-header card-header-secondary"><h5 class="mb-0">7.3 Piano d'Azione Articolato per Timeframe</h5></div>
+                   <div class="card-body">
+                      <h6>Tabella 7.3.1: Piano d'azione articolato per timeframe</h6>
+                      <ul class="timeline-irp">
+                          <li class="timeline-irp-item"> <div class="timeline-irp-badge priority-high">0/3m</div> <div class="timeline-irp-content"> <h6>Azioni Immediate <span class="badge bg-danger float-end">Urgenti</span></h6> <ul class="small"><li>Implementazione sistema scoring e monitoraggio crediti</li><li>Avvio negoziazione rimodulazione debito MLT</li><li>Quick assessment costi operativi con identificazione saving rapidi</li><li>Attivazione linee committed di backup</li></ul> </div> </li>
+                          <li class="timeline-irp-item"> <div class="timeline-irp-badge priority-high">3/6m</div> <div class="timeline-irp-content"> <h6>Azioni a Breve <span class="badge bg-danger float-end">Alta</span></h6> <ul class="small"><li>Definizione factoring pro-soluto selettivo</li><li>Completamento rimodulazione debito MLT</li><li>Implementazione ZBB con target saving per centro di costo</li><li>Rinegoziazione top 10 fornitori e attivazione SCF</li></ul> </div> </li>
+                          <li class="timeline-irp-item"> <div class="timeline-irp-badge priority-medium">6/12m</div> <div class="timeline-irp-content"> <h6>Azioni a Medio Termine <span class="badge bg-warning text-dark float-end">Media</span></h6> <ul class="small"><li>Estensione factoring/SCF all'intera supply chain</li><li>Ottimizzazione struttura patrimoniale complessiva</li><li>Implementazione contratti quadro pluriennali</li><li>Revisione mix prodotti/servizi</li></ul> </div> </li>
+                          <li class="timeline-irp-item"> <div class="timeline-irp-badge priority-low">12/24m</div> <div class="timeline-irp-content"> <h6>Azioni a Lungo Termine <span class="badge bg-success float-end">Strategiche</span></h6> <ul class="small"><li>Implementazione modello integrato S&OP</li><li>Diversificazione fonti finanziamento</li><li>Sviluppo business linee ricorrenti</li><li>Revisione business model complessivo</li></ul> </div> </li>
+                       </ul>
+                   </div>
+              </div>
+
+            <!-- 7.4 Dashboard KPI Target -->
+             <div class="card mb-4 report-section">
+                 <div class="card-header card-header-primary"><h5 class="mb-0">7.4 Dashboard di Controllo con principali KPI</h5></div>
+                  <div class="card-body">
+                     <p class="small">Si raccomanda l'implementazione di una dashboard di controllo che monitori i seguenti KPI con cadenza mensile:</p>
+                      <h6>Tabella 7.4.1: Dashboard di controllo con principali KPI</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-bordered kpi-target-table">
+                            <thead class="table-light"><tr><th>Categoria</th><th>KPI</th><th>Frequenza</th><th>Target</th><th>Ultimo valore</th><th>Alert</th></tr></thead>
+                            <tbody>
+                               <tr> <td rowspan="3">Redditività</td> <td>EBITDA margin</td> <td>Settimanale</td> <td class="target-value">>10%</td> <td class="value-warn">8,04%</td> <td><i class="fas fa-arrow-down text-danger"></i> < 7%</td> </tr>
+                               <tr> <td>Margine contribuzione</td> <td>Settimanale</td> <td class="target-value">>22%</td> <td class="value-warn">20,04%</td> <td><i class="fas fa-arrow-down text-danger"></i> < 18%</td> </tr>
+                               <tr> <td>ROI</td> <td>Mensile</td> <td class="target-value">>12%</td> <td class="value-warn">9,66%</td> <td><i class="fas fa-arrow-down text-danger"></i> < 8%</td> </tr>
+                               <tr> <td rowspan="3">Liquidità</td> <td>Cash Flow Operativo/Ricavi</td> <td>Settimanale</td> <td class="target-value">>5%</td> <td class="value-crit">2,06%</td> <td><i class="fas fa-arrow-down text-danger"></i> < 2%</td> </tr>
+                               <tr> <td>Liquidità/Ricavi</td> <td>Giornaliera</td> <td class="target-value">>10%</td> <td class="value-crit">5,45%</td> <td><i class="fas fa-arrow-down text-danger"></i> < 5%</td> </tr>
+                               <tr> <td>DSCR</td> <td>Mensile</td> <td class="target-value">>1,2</td> <td class="value-crit">0,78</td> <td><i class="fas fa-arrow-down text-danger"></i> < 1,0</td> </tr>
+                               <tr> <td rowspan="3">Capitale Circolante</td> <td>DSO (giorni crediti)</td> <td>Settimanale</td> <td class="target-value">< 100 gg</td> <td class="value-crit">145 gg</td> <td><i class="fas fa-arrow-up text-danger"></i> > 150 gg</td> </tr>
+                               <tr> <td>DPO (giorni fornitori)</td> <td>Settimanale</td> <td class="target-value">> 90 gg</td> <td class="value-ok">136 gg</td> <td><i class="fas fa-arrow-down text-danger"></i> < 80 gg</td> </tr>
+                               <tr> <td>Ciclo del circolante</td> <td>Settimanale</td> <td class="target-value">< 90 gg</td> <td class="value-warn">111 gg</td> <td><i class="fas fa-arrow-up text-danger"></i> > 120 gg</td> </tr>
+                               <tr> <td rowspan="3">Solidità</td> <td>PFN/EBITDA</td> <td>Mensile</td> <td class="target-value">< 2,5</td> <td class="value-warn">2,79</td> <td><i class="fas fa-arrow-up text-danger"></i> > 3,0</td> </tr>
+                               <tr> <td>Debt/Equity</td> <td>Mensile</td> <td class="target-value">< 1,0</td> <td class="value-warn">1,11</td> <td><i class="fas fa-arrow-up text-danger"></i> > 1,3</td> </tr>
+                               <tr> <td>ICR (EBIT/Oneri finanziari)</td> <td>Mensile</td> <td class="target-value">> 4,0</td> <td class="value-warn">3,49</td> <td><i class="fas fa-arrow-down text-danger"></i> < 3,0</td> </tr>
+                            </tbody>
+                         </table>
+                      </div>
+                  </div>
+             </div>
+
+             <!-- 7.5 Frequenza Revisione e Alerting -->
+              <div class="card mb-4 report-section">
+                   <div class="card-header card-header-secondary"><h5 class="mb-0">7.5 Frequenza di Revisione e Sistema di Alerting Raccomandati</h5></div>
+                   <div class="card-body revision-list small">
+                      <h6>Tabella 7.5.1: Sistema di monitoraggio e alerting</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-hover">
+                           <thead class="table-light"><tr><th>Area</th><th>Frequenza monitoraggio</th><th>Soglie di alerting</th><th>Procedura escalation</th></tr></thead>
+                            <tbody>
+                                <tr><td>Liquidità</td><td>Giornaliera</td><td>- Disponibilità <5% ricavi<br>- Forecast 13W <min buffer<br>- Giorni copertura fornitori <15gg<br>- DSCR forecast <0,9</td><td>1. Alert automatico CFO<br>2. Attivazione contingency plan liquidità<br>3. Escalation immediata AD<br>4. Convocazione comitato crisi</td></tr>
+                                <tr><td>Capitale circolante</td><td>Settimanale</td><td>- DSO >150 giorni<br>- Aging >90gg: >25% portfolio<br>- Overdue fornitori >10% totale<br>- Ciclo monetario >120 giorni</td><td>1. Alert team credit management<br>2. Attivazione piano contenimento overdue<br>3. Revisione termini pagamento<br>4. Escalation CFO/COO</td></tr>
+                                <tr><td>Redditività</td><td>Settimanale</td><td>- EBITDA margin <7%<br>- Margine contribuzione <18%<br>- ROI <8% rolling 12m<br>- Gross margin GAP >5%</td><td>1. Alert controller<br>2. Deep dive analysis scostamenti<br>3. Correttivi operativi immediati<br>4. Escalation Comitato Esecutivo</td></tr>
+                                <tr><td>Solidità</td><td>Mensile</td><td>- PFN/EBITDA >3,0<br>- Debt/Equity >1,3<br>- Violazione covenant<br>- Interest coverage <3,0x</td><td>1. Alert pianificazione finanziaria<br>2. Analisi stress test finanziario<br>3. Opzioni mitigazione<br>4. Escalation CdA</td></tr>
+                                <tr><td>Crescita</td><td>Mensile</td><td>- Var. ricavi <0% YoY<br>- Book to bill <0,8<br>- Conversion rate pipeline <15%<br>- Churn rate >5%</td><td>1. Alert business development<br>2. Root cause analysis<br>3. Piano azioni commerciali correttive<br>4. Escalation AD</td></tr>
+                            </tbody>
+                         </table>
+                      </div>
+                       <p class="mt-4">Si raccomanda inoltre l'implementazione di un sistema di reportistica integrato che includa:</p>
+                       <ol>
+                           <li>Daily cash position report (posizione e forecast rolling 13W) - Giornaliero</li>
+                           <li>Working capital control tower (focus DSO-DPO-DIO) - Settimanale</li>
+                           <li>Flash P&L vs Budget/Forecast (con analysis bridge) - Settimanale</li>
+                           <li>Integrated Business Review (KPI operativi e finanziari) - Mensile</li>
+                           <li>Stress testing report (simulazioni Monte Carlo) - Trimestrale</li>
+                       </ol>
+                       <p>Questo framework integrato permetterà l'identificazione tempestiva di anomalie potenzialmente critiche e l'attivazione di contromisure, garantendo un sistema strutturato di early warning conforme alle best practices e calibrato sulle specifiche vulnerabilità rilevate nell'analisi.</p>
+                  </div>
+              </div>
+
+             <!-- Tabella Riepilogativa Interventi Finali -->
+             <div class="card summary-card mb-4 report-section">
+                 <div class="card-header bg-success text-white"><h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>Tabella Riepilogativa Interventi Prioritari</h5></div>
+                 <div class="card-body"> <div class="table-responsive"> <table class="table table-sm table-striped table-hover action-table"> <thead class="table-light"> <tr><th>Area</th><th>Situazione Attuale</th><th>Azione Raccomandata</th><th>Effetti Previsti</th><th>Priorità</th></tr></thead> <tbody> <tr><td><span class="icon-circle icon-circle-sm bg-icon-danger"><i class="fas fa-sync-alt"></i></span> Gestione crediti commerciali</td><td>145 giorni</td><td>Implementare sistema di credit scoring con trigger automatici</td><td class="text-success">Riduzione DSO a 100 giorni<br>+€271.000 di capitale liberato</td><td><span class="status-badge bg-danger">CRITICA</span></td></tr> <tr><td><span class="icon-circle icon-circle-sm bg-icon-danger"><i class="fas fa-money-bill-wave"></i></span> DSCR</td><td>0,78</td><td>Rimodulazione scadenze debiti finanziari</td><td class="text-success">DSCR target >1,15<br>Miglioramento sostenibilità debito</td><td><span class="status-badge bg-danger">CRITICA</span></td></tr> <tr><td><span class="icon-circle icon-circle-sm bg-icon-warning"><i class="fas fa-chart-line"></i></span> Cash Flow Operativo</td><td>2,06% ricavi</td><td>Implementazione ZBB con focus su ottimizzazione costi</td><td class="text-success">Incremento al 5-7% ricavi<br>+€220-370.000</td><td><span class="status-badge bg-danger">ALTA</span></td></tr> <tr><td><span class="icon-circle icon-circle-sm bg-icon-warning"><i class="fas fa-balance-scale"></i></span> Ciclo del circolante</td><td>111 giorni</td><td>Rinegoziazione termini pagamento fornitori strategici</td><td class="text-success">Miglioramento ciclo monetario a 90 giorni<br>+€126.000</td><td><span class="status-badge bg-danger">ALTA</span></td></tr> <tr><td><span class="icon-circle icon-circle-sm bg-icon-warning"><i class="fas fa-piggy-bank"></i></span> Gestione magazzino</td><td>102 giorni</td><td>Introduzione sistema Min-Max inventory con analisi ABC</td><td class="text-success">Riduzione a 85 giorni<br>+€102.000</td><td><span class="status-badge bg-warning text-dark">MEDIA</span></td></tr> </tbody> </table> </div> <p class="mt-3 small">AZIENDA TIPO SPA presenta un profilo di rischio complessivamente moderato (IRP: 72,61/100), con significativi punti di forza ma anche con elementi di criticità che richiedono attenzione. L'azienda dimostra capacità di crescita e una buona redditività operativa, ma emergono criticità rilevanti nella gestione del capitale circolante e nella generazione di cassa. L'implementazione delle raccomandazioni proposte consentirebbe di ottimizzare il profilo economico-finanziario, migliorando significativamente gli indicatori di liquidità e riequilibrando il ciclo del circolante.</p> </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer no-print">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>SCAN360 © <span id="currentYearFooter">2025</span> Kitzanos | Versione 17.0</div>
+                <div><img src="../assets/img/logo_kitzanos_mini.png" alt="Kitzanos"></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap and other Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Imposta l'anno corrente nel footer
+        document.getElementById('currentYearSidebar').textContent = new Date().getFullYear();
+        document.getElementById('currentYearFooter').textContent = new Date().getFullYear();
+        
+        // Funzione per la stampa
+        function printDocument() {
+            window.print();
+        }
+        
+        // Funzione per il logout (simulata)
+        function logout() {
+            alert('Logout simulato. In un ambiente reale, verrai disconnesso dal sistema.');
+        }
+        
+        // Imposta il badge IRP in base alla categoria
+        document.addEventListener('DOMContentLoaded', function() {
+            // L IMPRENDITORE ha IRP 82,56 categoria B+
+            const irpElement = document.getElementById('irp-header-badge');
+            irpElement.textContent = 'IRP: 72,61 (B)';
+            irpElement.classList.add('bg-warning');
+        });
+    </script>
+    <scan-chat data-bot-id="cb6b50b0-57d3-4fca-8b3e-b80091d8089f"></scan-chat>
+    <script src="../js/bundle.js"></script>
+</body>
+</html>
